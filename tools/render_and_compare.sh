@@ -40,16 +40,19 @@ Tham số bắt buộc:
 
 Tùy chọn:
   -o, --out <dir>      Thư mục lưu kết quả và ảnh đối chiếu (Mặc định: ./comparison_<qmd_name>)
+  -m, --mode <mode>    Chế độ so sánh: full (toàn bộ từng trang) hoặc template (mẫu sạch 1 trang) (Mặc định: full)
   -r, --dpi <N>        Độ phân giải khi chụp ảnh trang (Mặc định: 150)
+  -f, --filter <lua>   Pandoc Lua filter (Mặc định: tools/filters/custom_styles.lua nếu có)
   -p, --polish <py>    Script Python hậu xử lý DOCX sau khi render (e.g. polish_homework_docx.py)
-  -t, --threshold <N>  Ngưỡng tương đồng đạt chuẩn theo % (Mặc định: 98.0)
+  -t, --threshold <N>  Ngưỡng tương đồng đạt chuẩn theo % (Mặc định: 98.0 cho full, 80.0 cho template)
   --title <text>       Tiêu đề tài liệu truyền vào polish script
+  --no-filter          Tắt tự động áp dụng Lua filter mặc định
   -h, --help           Hiển thị hướng dẫn sử dụng
 
 Ví dụ:
-  ./tools/render_and_compare.sh quarto-homework/homework.qmd quarto-homework/homework_template.docx \\
-      --polish quarto-homework/polish_homework_docx.py \\
-      --out /tmp/hw_compare --threshold 95.0
+  ./tools/render_and_compare.sh quarto-homework/homework.qmd quarto-homework/homework_template.docx \
+      --polish quarto-homework/polish_homework_docx.py \
+      --mode template --out /tmp/hw_compare
 HELP_USAGE
 }
 
@@ -57,10 +60,13 @@ HELP_USAGE
 QMD_FILE=""
 TEMPLATE_DOCX=""
 OUT_DIR=""
+MODE="full"
 DPI="150"
 POLISH_SCRIPT=""
-THRESHOLD="98.0"
+THRESHOLD=""
 DOC_TITLE=""
+FILTER_SCRIPT=""
+NO_FILTER=false
 
 # Parse arguments
 while [[ $# -gt 0 ]]; do
@@ -73,9 +79,21 @@ while [[ $# -gt 0 ]]; do
             OUT_DIR="$2"
             shift 2
             ;;
+        -m|--mode)
+            MODE="$2"
+            shift 2
+            ;;
         -r|--dpi)
             DPI="$2"
             shift 2
+            ;;
+        -f|--filter)
+            FILTER_SCRIPT="$2"
+            shift 2
+            ;;
+        --no-filter)
+            NO_FILTER=true
+            shift
             ;;
         -p|--polish)
             POLISH_SCRIPT="$2"
@@ -108,6 +126,25 @@ while [[ $# -gt 0 ]]; do
             ;;
     esac
 done
+
+if [[ "$MODE" != "full" && "$MODE" != "template" ]]; then
+    echo "[ERROR] Chế độ so sánh không hợp lệ: $MODE (chỉ chấp nhận 'full' hoặc 'template')" >&2
+    exit 1
+fi
+
+# Resolve Lua filter path
+ACTIVE_FILTER=""
+if [[ "$NO_FILTER" != "true" ]]; then
+    if [[ -n "$FILTER_SCRIPT" ]]; then
+        if [[ ! -f "$FILTER_SCRIPT" ]]; then
+            echo "[ERROR] Lua filter không tồn tại: $FILTER_SCRIPT" >&2
+            exit 1
+        fi
+        ACTIVE_FILTER="$(cd "$(dirname "$FILTER_SCRIPT")" && pwd)/$(basename "$FILTER_SCRIPT")"
+    elif [[ -f "$SCRIPT_DIR/filters/custom_styles.lua" ]]; then
+        ACTIVE_FILTER="$SCRIPT_DIR/filters/custom_styles.lua"
+    fi
+fi
 
 if [[ -z "$QMD_FILE" || -z "$TEMPLATE_DOCX" ]]; then
     echo "[ERROR] Thiếu tham số bắt buộc: file.qmd và template.docx" >&2
@@ -147,9 +184,15 @@ echo "==========================================================================
 echo "🚀 BẮT ĐẦU QUY TRÌNH BIÊN DỊCH & SO SÁNH TRỰC QUAN"
 echo "  - File QMD:       $QMD_FILE"
 echo "  - File Mẫu:       $TEMPLATE_DOCX"
+echo "  - Chế độ so sánh: $MODE"
 echo "  - Thư mục xuất:   $OUT_DIR"
 echo "  - Độ phân giải:   $DPI DPI"
-echo "  - Ngưỡng đạt:     $THRESHOLD%"
+if [[ -n "$ACTIVE_FILTER" ]]; then
+    echo "  - Lua filter:     $ACTIVE_FILTER"
+fi
+if [[ -n "$THRESHOLD" ]]; then
+    echo "  - Ngưỡng đạt:     $THRESHOLD%"
+fi
 if [[ -n "$POLISH_SCRIPT" ]]; then
     echo "  - Polish script:  $POLISH_SCRIPT"
 fi
@@ -159,8 +202,13 @@ echo "==========================================================================
 # BƯỚC 1: Quarto Render
 # ------------------------------------------------------------------------------
 echo ""
-echo "▶ [1/4] Biên dịch Quarto: quarto render $QMD_FILE --to docx..."
-quarto render "$QMD_FILE" --to docx
+if [[ -n "$ACTIVE_FILTER" ]]; then
+    echo "▶ [1/4] Biên dịch Quarto với Lua filter: quarto render $QMD_FILE --to docx --lua-filter $ACTIVE_FILTER..."
+    quarto render "$QMD_FILE" --to docx --lua-filter "$ACTIVE_FILTER"
+else
+    echo "▶ [1/4] Biên dịch Quarto: quarto render $QMD_FILE --to docx..."
+    quarto render "$QMD_FILE" --to docx
+fi
 
 if [[ ! -f "$RENDERED_DOCX" ]]; then
     echo "[ERROR] Không tìm thấy file docx sau khi render: $RENDERED_DOCX" >&2
@@ -211,12 +259,13 @@ echo "  - Chụp ảnh file thành phẩm vừa render..."
 # ------------------------------------------------------------------------------
 echo ""
 echo "▶ [4/4] So sánh trực quan thị giác giữa Mẫu và Thành phẩm..."
+COMPARE_CMD=("$PYTHON_BIN" "$SCRIPT_DIR/compare_pages.py" "$TEMPLATE_PAGES_DIR" "$RENDERED_PAGES_DIR" --out "$OUT_DIR" --mode "$MODE")
+if [[ -n "$THRESHOLD" ]]; then
+    COMPARE_CMD+=(--threshold "$THRESHOLD")
+fi
+
 set +e
-"$PYTHON_BIN" "$SCRIPT_DIR/compare_pages.py" \
-    "$TEMPLATE_PAGES_DIR" \
-    "$RENDERED_PAGES_DIR" \
-    --out "$OUT_DIR" \
-    --threshold "$THRESHOLD"
+"${COMPARE_CMD[@]}"
 
 COMPARE_EXIT_CODE=$?
 set -e

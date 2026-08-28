@@ -1,0 +1,81 @@
+---
+title: "KẾ HOẠCH TRIỂN KHAI CHUYỂN ĐỔI SỐ VÀ ỨNG DỤNG CÔNG NGHỆ THÔNG TIN GIAI ĐOẠN 2026 - 2030"
+format:
+  docx:
+    reference-doc: template.docx
+    number-sections: false
+---
+
+| **ỦY BAN NHÂN DÂN THÀNH PHỐ**<br>**SỞ KHOA HỌC VÀ CÔNG NGHỆ**<br>Số: 128/KH-SKHCN | **CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**<br>**Độc lập - Tự do - Hạnh phúc**<br>*Hà Nội, ngày 28 tháng 8 năm 2026* |
+|:---|:---:|
+
+<br>
+
+::: {custom-style="Title"}
+**KẾ HOẠCH**
+:::
+
+::: {custom-style="Subtitle"}
+**Về việc triển khai chuyển đổi số và ứng dụng công nghệ thông tin giai đoạn 2026 - 2030**
+:::
+
+---
+
+Căn cứ Nghị định số 30/2020/NĐ-CP ngày 05 tháng 3 năm 2020 của Chính phủ về công tác văn thư;
+
+Căn cứ Quyết định số 749/QĐ-TTg ngày 03 tháng 6 năm 2020 của Thủ tướng Chính phủ phê duyệt "Chương trình Chuyển đổi số quốc gia đến năm 2025, định hướng đến năm 2030";
+
+Sở Khoa học và Công nghệ ban hành Kế hoạch triển khai thực hiện chuyển đổi số và ứng dụng công nghệ thông tin giai đoạn 2026 - 2030 với các nội dung cụ thể như sau:
+
+### I. MỤC ĐÍCH, YÊU CẦU
+
+#### 1. Mục đích
+- Đẩy mạnh ứng dụng công nghệ thông tin trong toàn diện hoạt động quản trị, điều hành của cơ quan; nâng cao hiệu lực, hiệu quả quản lý nhà nước và chất lượng phục vụ người dân, doanh nghiệp.
+- Xây dựng hạ tầng số hiện đại, bảo đảm an toàn thông tin mạng, thúc đẩy hình thành cơ sở dữ liệu số dùng chung phục vụ công tác chỉ đạo và ra quyết định dựa trên dữ liệu.
+
+#### 2. Yêu cầu
+- Bám sát chỉ đạo của Chính phủ, Thành ủy, Ủy ban nhân dân thành phố; kế thừa và phát huy hiệu quả các hệ thống công nghệ thông tin hiện có, tránh đầu tư dàn trải, lãng phí.
+- 100% cán bộ, công chức, viên chức được đào tạo, bồi dưỡng kỹ năng số cơ bản và nâng cao, sử dụng thành thạo môi trường làm việc điện tử.
+
+### II. NHIỆM VỤ TRỌNG TÂM
+
+#### 1. Phát triển hạ tầng số và nền tảng dữ liệu
+- Nâng cấp mạng nội bộ (LAN) tại trụ sở các cơ quan trực thuộc đạt chuẩn băng thông rộng, kết nối thông suốt với Mạng truyền số liệu chuyên dùng cấp 2.
+- Chuẩn hóa và số hóa 100% hồ sơ, kết quả giải quyết thủ tục hành chính thuộc thẩm quyền giải quyết; tích hợp vào Kho quản lý dữ liệu điện tử của tổ chức, cá nhân trên Hệ thống thông tin giải quyết thủ tục hành chính.
+
+#### 2. Phát triển chính quyền số và dịch vụ công trực tuyến
+- Triển khai 100% thủ tục hành chính đủ điều kiện theo quy định của pháp luật được cung cấp dưới hình thức dịch vụ công trực tuyến toàn trình.
+- Ứng dụng trí tuệ nhân tạo (AI) và trợ lý ảo hỗ trợ công chức trong xử lý văn bản, tổng hợp báo cáo và trả lời tự động phản ánh kiến nghị của công dân.
+
+#### 3. Đảm bảo an toàn thông tin mạng
+- Triển khai đầy đủ phương án bảo đảm an toàn hệ thống thông tin theo cấp độ (Cấp độ 3 đối với các hệ thống quản lý nghiệp vụ và Cấp độ 2 đối với cổng thông tin).
+- Định kỳ tổ chức diễn tập ứng cứu sự cố an toàn thông tin mạng tối thiểu 02 lần/năm.
+
+### III. DỰ TOÁN KINH PHÍ VÀ PHÂN KỲ THỰC HIỆN
+
+Kinh phí thực hiện Kế hoạch được bố trí từ nguồn ngân sách nhà nước theo phân cấp hiện hành và các nguồn kinh phí hợp pháp khác:
+
+| TT | Hạng mục nhiệm vụ | Năm 2026 | Năm 2027 | Tổng kinh phí *(Triệu đồng)* | Đơn vị chủ trì |
+|:---:|:---|:---:|:---:|:---:|:---|
+| 1 | Nâng cấp hạ tầng trung tâm dữ liệu và mạng chuyên dùng | 450 | 350 | 800 | Trung tâm CNTT |
+| 2 | Xây dựng cơ sở dữ liệu số ngành Khoa học Công nghệ | 600 | 500 | 1.100 | Phòng Quản lý KH |
+| 3 | Triển khai trợ lý ảo AI hỗ trợ dịch vụ công | 300 | 250 | 550 | Trung tâm CNTT |
+| 4 | Đào tạo kỹ năng số và diễn tập an toàn thông tin | 150 | 150 | 300 | Văn phòng Sở |
+| | **Tổng cộng** | **1.500** | **1.250** | **2.750** | |
+
+: Dự toán kinh phí phân kỳ thực hiện các nhiệm vụ chuyển đổi số {#tbl-budget}
+
+### IV. TỔ CHỨC THỰC HIỆN
+
+#### 1. Trách nhiệm của các cơ quan, đơn vị
+- **Văn phòng Sở:** Chủ trì theo dõi, đôn đốc các phòng ban, đơn vị triển khai thực hiện Kế hoạch; phối hợp với Sở Tài chính đề xuất bố trí dự toán kinh phí hàng năm.
+- **Trung tâm Công nghệ thông tin:** Chịu trách nhiệm về mặt kỹ thuật, quản trị vận hành hạ tầng số, các hệ thống phần mềm dùng chung và bảo đảm tuyệt đối an toàn thông tin mạng.
+- **Các phòng chuyên môn:** Chủ động rà soát quy trình công tác, số hóa dữ liệu nghiệp vụ và áp dụng nghiêm túc quy trình xử lý hồ sơ trên môi trường điện tử.
+
+#### 2. Chế độ thông tin báo cáo
+- Các đơn vị định kỳ gửi báo cáo kết quả thực hiện về Văn phòng Sở trước ngày 15 tháng 11 hàng năm để tổng hợp, báo cáo Giám đốc Sở và Ủy ban nhân dân thành phố.
+
+<br>
+
+| ***Nơi nhận:***<br>- Thường trực UBND TP;<br>- Lãnh đạo Sở KH&CN;<br>- Các phòng, đơn vị trực thuộc;<br>- Cổng thông tin điện tử Sở;<br>- Lưu: VT, CNTT. | **GIÁM ĐỐC**<br>*(Ký, ghi rõ họ tên và đóng dấu)*<br><br><br><br>**TS. Nguyễn Văn An** |
+|:---|:---:|

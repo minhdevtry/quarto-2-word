@@ -19,3 +19,4 @@ Thumbs.db
 # Quarto / Pandoc cache
 .quarto/
 *_files/
+comparison_*/

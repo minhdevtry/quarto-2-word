@@ -68,9 +68,9 @@ Giải nén và phân tích cấu trúc OpenXML nội tại của file `.docx` m
    - **Styles thực dùng**: Danh sách `styleId` xuất hiện trong `word/document.xml`.
    - **Header & Footer**: Kiểm tra sự tồn tại của `word/header*.xml`, `word/footer*.xml` và các ảnh liên kết trong `word/_rels/`.
    - **Bảng biểu & Hộp màu**: Kiểm tra các thẻ `<w:tbl>`, `<w:tblBorders>`, `<w:shd>`, `<w:tcMar>`.
-   - **Media**: Trích xuất toàn bộ ảnh từ `word/media/` vào thư mục `media/` của dự án.
+   - **Media**: Toàn bộ ảnh/biểu tượng nằm trong thư mục `/tmp/sample_extracted/word/media/`.
 
-> **Tiêu chí hoàn thành Bước 1 (Completion Criterion)**: Bảng thông số kỹ thuật tối thiểu gồm khổ giấy, 4 hướng lề (dxa), font/cỡ chữ mặc định, danh sách style thực dùng, trạng thái Header/Footer và thư mục `media/` đã được trích xuất đầy đủ.
+> **Tiêu chí hoàn thành Bước 1 (Completion Criterion)**: Bảng thông số kỹ thuật tối thiểu gồm khổ giấy, 4 hướng lề (dxa), font/cỡ chữ mặc định, danh sách style thực dùng, trạng thái Header/Footer và thư mục media giải nén tại `/tmp/sample_extracted/word/media/`.
 
 ---
 
@@ -86,14 +86,22 @@ python3 tools/docx2png.py sample.docx --out /tmp/sample_groundtruth --dpi 150
 
 ---
 
-### Bước 3 — Dựng `reference-doc`
+### Bước 3 — Dựng `reference-doc` & Sao Chép Media
 
-Thiết lập file Word template làm chuẩn style cho Quarto biên dịch.
+Thiết lập file Word template làm chuẩn style cho Quarto biên dịch và sao chép đầy đủ tài nguyên hình ảnh.
 
-- **Kịch bản A (Mẫu là template sạch)**: File mẫu chỉ chứa định nghĩa style, không có nội dung văn bản thân bài $\to$ Dùng trực tiếp file mẫu làm `<name>_template.docx`.
-- **Kịch bản B (Mẫu chứa nội dung hoàn chỉnh)**: File mẫu có chữ, bảng biểu, hộp hình $\to$ Tạo bản sao `<name>_template.docx`, mở file giải nén và làm sạch `word/document.xml` chỉ giữ lại 1 đoạn rỗng `<w:p/>` cùng thẻ `<w:sectPr>`, bảo toàn nguyên vẹn `word/styles.xml`.
+1. **Dựng Template Word**:
+   - **Kịch bản A (Mẫu là template sạch)**: File mẫu chỉ chứa định nghĩa style, không có nội dung văn bản thân bài $\to$ Dùng trực tiếp file mẫu làm `<name>_template.docx`.
+   - **Kịch bản B (Mẫu chứa nội dung hoàn chỉnh)**: File mẫu có chữ, bảng biểu, hộp hình $\to$ Tạo bản sao `<name>_template.docx`, mở file giải nén và làm sạch `word/document.xml` chỉ giữ lại 1 đoạn rỗng `<w:p/>` cùng thẻ `<w:sectPr>`, bảo toàn nguyên vẹn `word/styles.xml`.
 
-> **Tiêu chí hoàn thành Bước 3 (Completion Criterion)**: File `<name>_template.docx` tồn tại trong thư mục tài liệu, có `word/styles.xml` chứa đầy đủ style của file mẫu và `word/document.xml` không chứa nội dung văn bản thừa.
+2. **Sao chép Media vào thư mục dự án**:
+   ```bash
+   mkdir -p <document-dir>/media
+   cp -r /tmp/sample_extracted/word/media/* <document-dir>/media/ 2>/dev/null || true
+   ```
+   > **Lưu ý**: Việc sao chép đầy đủ thư mục `media/` là bắt buộc để Quarto/Pandoc không cảnh báo thiếu ảnh và script polish có thể tái nhúng icon, logo cho Header/Footer.
+
+> **Tiêu chí hoàn thành Bước 3 (Completion Criterion)**: File `<name>_template.docx` tồn tại trong thư mục tài liệu, có `word/styles.xml` chứa đầy đủ style của file mẫu, `word/document.xml` không chứa nội dung văn bản thừa, và thư mục `<document-dir>/media/` đã được sao chép đầy đủ hình ảnh.
 
 ---
 
@@ -115,27 +123,38 @@ format:
 - Nhúng hình ảnh với đường dẫn tương đối và chỉ định kích thước: `![](media/image1.png){width="1.5in" fig-align="center"}`.
 - Bọc các đoạn văn đặc thù bằng Custom Style hoặc Callout Div nếu cần.
 
+> **Lưu ý quan trọng về LaTeX Math & Raw Strings**: Khi tạo hoặc sinh file `.qmd` bằng script Python/NodeJS/Agent, luôn sử dụng raw string (`r'...'` hoặc `r"""..."""`) để tránh Python nuốt dấu gạch chéo ngược (ví dụ `\frac`, `\mathbb`, `\implies` biến thành `\x0c`rac do `\f` là form feed). Công thức toán phải đảm bảo bảo toàn cú pháp LaTeX chuẩn `$x$` và `$$...$$`.
+
 > **Tiêu chí hoàn thành Bước 4 (Completion Criterion)**: File `<name>.qmd` biên dịch thành công ra file `.docx` thông qua lệnh `quarto render <name>.qmd --to docx` mà không gặp lỗi cú pháp.
 
 ---
 
 ### Bước 5 — Render, Chụp Thành Phẩm & So Sánh Thị Giác
 
-Thực hiện quy trình đối chiếu one-shot tự động qua công cụ tích hợp:
+Thực hiện quy trình đối chiếu one-shot tự động qua công cụ tích hợp với cờ `--mode` phù hợp:
 
 ```bash
+# Trường hợp 1: Mẫu là tài liệu hoàn chỉnh có nội dung tương ứng (chế độ full mặc định):
 ./tools/render_and_compare.sh <name>.qmd sample.docx \
     [--polish polish_<name>_docx.py] \
     [--title "<Tiêu đề tài liệu>"] \
+    --mode full \
     --out ./comparison_<name> \
     --threshold 98.0
+
+# Trường hợp 2: Mẫu là template sạch 1 trang / reference-doc (chế độ template):
+./tools/render_and_compare.sh <name>.qmd <name>_template.docx \
+    [--polish polish_<name>_docx.py] \
+    [--title "<Tiêu đề tài liệu>"] \
+    --mode template \
+    --out ./comparison_<name>
 ```
 
 Pipeline sẽ tự động:
 1. Chạy `quarto render <name>.qmd --to docx`.
 2. Thực thi script hậu xử lý `--polish` (nếu được khai báo).
 3. Chụp ảnh toàn bộ các trang của 2 file thành PNG 150 DPI.
-4. Đo lường chỉ số SSIM, tỷ lệ pixel lệch, khoanh vùng bất đồng trên ảnh `side-*.png` và sinh `report.md`, `report.json`.
+4. Đo lường chỉ số SSIM, tỷ lệ pixel lệch, khoanh vùng bất đồng trên ảnh `side-*.png` và sinh `report.md`, `report.json` (ở chế độ `template`, các trang nội dung sinh thêm không bị phạt 0% điểm số).
 
 > **Tiêu chí hoàn thành Bước 5 (Completion Criterion)**: Báo cáo `report.md` và các ảnh đối chiếu `side-*.png` được tạo đầy đủ trong thư mục xuất `./comparison_<name>/`.
 

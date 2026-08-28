@@ -28,7 +28,15 @@ Tài liệu tra cứu kỹ thuật về cấu trúc OpenXML (DOCX), ranh giới 
   - [4.2 Bảng style Pandoc 3.1.3 phát ra vs Template định nghĩa](#42-bảng-style-pandoc-313-phát-ra-vs-template-định-nghĩa)
   - [4.3 Các yếu tố trong template bị Pandoc bỏ qua](#43-các-yếu-tố-trong-template-bị-pandoc-bỏ-qua)
   - [4.4 Giới hạn thực tế của pipeline hiện tại (`aaa.docx` vs `homework.docx`)](#44-giới-hạn-thực-tế-của-pipeline-hiện-tại-aaadocx-vs-homeworkdocx)
-- [Phần 5 — Chưa kiểm chứng được](#phần-5--chưa-kiểm-chứng-được)
+- [Phần 5 — Module Lõi Chuẩn Hóa `tools/openxml_core.py`](#phần-5--module-lõi-chuẩn-hóa-toolsopenxml_corepy)
+  - [5.1 Động lực & Nguyên lý thiết kế](#51-động-lực--nguyên-lý-thiết-kế)
+  - [5.2 Bảng tra cứu API của `tools/openxml_core.py`](#52-bảng-tra-cứu-api-của-toolsopenxml_corepy)
+  - [5.3 Cấu trúc tái cấu trúc các script Polish mẫu](#53-cấu-trúc-tái-cấu-trúc-các-script-polish-mẫu)
+- [Phần 6 — Pandoc Lua Filter Chuẩn Hóa AST sang OpenXML `tools/filters/custom_styles.lua`](#phần-6--pandoc-lua-filter-chuẩn-hóa-ast-sang-openxml-toolsfilterscustom_styleslua)
+  - [6.1 Vai trò & Nguyên lý can thiệp ở Tầng 3](#61-vai-trò--nguyên-lý-can-thiệp-ở-tầng-3)
+  - [6.2 Bảng quy tắc ánh xạ Div, Span và Table](#62-bảng-quy-tắc-ánh-xạ-div-span-và-table)
+  - [6.3 Hướng dẫn tích hợp vào Quarto / Pandoc Pipeline](#63-hướng-dẫn-tích-hợp-vào-quarto--pandoc-pipeline)
+- [Phần 7 — Chưa kiểm chứng được](#phần-7--chưa-kiểm-chứng-được)
 
 ---
 
@@ -1074,7 +1082,157 @@ Khi nhận file `reference-doc`, Pandoc 3.1.3 chỉ trích xuất phần định
 
 ---
 
-## Phần 5 — Chưa kiểm chứng được
+## Phần 5 — Module Lõi Chuẩn Hóa `tools/openxml_core.py`
+
+Nhằm loại bỏ sự trùng lặp mã nguồn giữa các script hậu xử lý (`polish_homework_docx.py`, `polish_docx.py`), tránh các cạm bẫy XML namespace (như lỗi mất tiền tố `ns0:`, lỗi prefix reserved namespace `xml:`), và đảm bảo an toàn quan hệ `_rels`, toàn bộ các thao tác OpenXML nền tảng đã được trừu tượng hóa và đóng gói thành module lõi dùng chung `tools/openxml_core.py`.
+
+---
+
+### 5.1 Động lực & Nguyên lý thiết kế
+
+1. **Chuẩn thư viện chuẩn (Zero External Dependencies):** Chỉ sử dụng `xml.etree.ElementTree`, `zipfile`, `os`, `shutil`, `re`, `tempfile` của Python standard library, hoàn toàn không phụ thuộc vào `lxml` hay `python-docx`.
+2. **Quản lý Namespace theo đích (Target-based Namespace Management):**
+   - Tự động xóa sạch và nạp lại bảng namespace tương ứng với từng tệp mục tiêu trước khi serialize (`register_namespaces_for_target`).
+   - Luôn duy trì namespace `xml -> http://www.w3.org/XML/1998/namespace` để giữ thuộc tính `xml:space="preserve"` hợp lệ theo chuẩn XML 1.0.
+   - Xuất khẩu tệp `[Content_Types].xml` và `.rels` với thẻ gốc default namespace `<Types xmlns="...">` và `<Relationships xmlns="...">` không mang tiền tố rác (`ns0:`).
+3. **Cấp phát Quan hệ Tự Động An Toàn (`allocate_safe_rel_id`):** Quét toàn bộ `Relationship` hiện hữu trong file `.rels`, tìm chỉ số $M = \max(\text{ID})$ và cấp phát an toàn `rId{M+1}`, triệt tiêu nguy cơ ghi đè hoặc xung đột ID khi can thiệp Header/Footer/Media.
+4. **Context Manager Đóng Gói Tự Động (`docx_context`):** Tự động giải nén file `.docx` vào workspace tạm thời an toàn, cung cấp wrapper `DocxPackage` với các phương thức đọc/ghi XML tiện lợi, và tự động nén lại bằng `zipfile.ZIP_DEFLATED` với chuẩn đường dẫn POSIX `/` rồi dọn dẹp sạch sẽ thư mục tạm khi kết thúc.
+
+---
+
+### 5.2 Bảng tra cứu API của `tools/openxml_core.py`
+
+| Tên Hàm / Lớp | Nhóm chức năng | Mô tả tóm tắt |
+|---|---|---|
+| `w_tag(tag)`, `r_tag(tag)`, `rel_tag(tag)`, `ct_tag(tag)` | Namespace | Trả về chuỗi tag kèm URI qualified namespace chuẩn OpenXML (`{URI}tag`). |
+| `allocate_safe_rel_id(rels_source, prefix="rId")` | Package Rel | Cấp phát tự động ID quan hệ tiếp theo không trùng lặp (`rId<N>`). |
+| `add_or_update_relationship(rels_source, rel_type, target, ...)` | Package Rel | Thêm hoặc cập nhật thẻ `<Relationship>` trong file `.rels`, hỗ trợ kiểm tra idempotent. |
+| `add_content_type_override(ct_source, part_name, content_type)` | Content Types | Đăng ký thẻ `<Override>` trong `[Content_Types].xml` cho part mới. |
+| `extract_media_from_docx(src_docx, dest_dir, pattern_prefixes)` | Media | Trích xuất an toàn các file ảnh từ file mẫu sang thư mục tạm của tài liệu đích. |
+| `docx_context(docx_path, output_docx_path=None)` | Zip Package | Context manager mở gói `.docx`, chỉnh sửa và tự động đóng gói lại chuẩn nén. |
+| `pack_docx(src_dir, output_docx_path)` / `unpack_docx` | Zip Package | Hàm nén / giải nén toàn bộ thư mục `.docx` theo chuẩn POSIX. |
+| `set_table_width(tbl, width_dxa=9070, jc="center")` | Bảng biểu | Căn giữa và cố định độ rộng bảng theo đơn vị twips (dxa). |
+| `set_booktabs_borders(tbl, top_sz, bottom_sz, inside_h_sz, ...)` | Bảng biểu | Ép viền bảng chuẩn Booktabs học thuật (1.5pt top/bottom, 0.5pt insideH, viền dọc rỗng). |
+| `clear_table_borders(tbl)` | Bảng biểu | Xóa toàn bộ viền của bảng (gán tất cả cạnh về `none`). |
+| `set_table_margins(tbl, top, bottom, left, right)` | Bảng biểu | Đặt đệm mặc định cho bảng (`tblCellMar`). |
+| `set_column_widths(tbl, col_widths)` | Bảng biểu | Khởi tạo lại danh sách `<w:gridCol>` trong `<w:tblGrid>`. |
+| `set_row_cant_split(tr)` / `set_row_header(tr)` | Hàng bảng | Chống ngắt hàng qua trang (`<w:cantSplit/>`) và lặp tiêu đề bảng (`<w:tblHeader/>`). |
+| `set_cell_width(tc, width_dxa)` | Ô bảng | Cố định độ rộng ô (`<w:tcW>`). |
+| `set_cell_shading(tc, fill_hex)` / `remove_cell_shading(tc)` | Ô bảng | Tô màu nền ô hoặc xóa màu nền ô (`<w:shd>`). |
+| `set_cell_margins(tc, top, bottom, left, right)` | Ô bảng | Đặt đệm riêng biệt cho từng ô (`<w:tcMar>`). |
+| `set_paragraph_spacing(p, before, after, line, line_rule)` | Đoạn văn | Đặt khoảng cách dãn trước/sau và dãn dòng (`line="260" lineRule="auto"`). |
+| `set_paragraph_alignment(p, jc)` | Đoạn văn | Căn lề đoạn văn (`left`, `center`, `right`, `both`). |
+| `remove_paragraph_indent(p)` | Đoạn văn | Xóa bỏ thẻ thụt đầu dòng `<w:ind>` làm lệch text trong bảng. |
+| `set_run_font_and_size(r, font_name, sz, sz_cs, color, bold, italic)` | Run & Chữ | Thiết lập đồng bộ phông chữ, cỡ chữ (half-pts), màu sắc và in đậm/nghiêng cho run. |
+| `set_section_margins(sectPr, top, bottom, left, right, header, footer)` | Section | Cố định lề trang 4 hướng và khoảng cách Header/Footer trong `<w:pgMar>`. |
+| `attach_header_footer_to_section(sectPr, header_rid, footer_rid)` | Section | Gắn liên kết `headerReference` và `footerReference` vào thẻ `<w:sectPr>`. |
+| `inject_header_footer_parts(temp_dir, header_xml, footer_xml, ...)` | Header/Footer | Ghi part Header/Footer, tạo rels riêng, cấp phát an toàn `rId` và đăng ký Content-Types. |
+
+---
+
+### 5.3 Cấu trúc tái cấu trúc các script Polish mẫu
+
+Sau khi chuẩn hóa, các script polish được tinh gọn vượt bậc:
+- `quarto-demo/polish_docx.py`: Giảm từ 227 dòng code thủ công xuống 90 dòng khai báo rõ ràng, sử dụng trực tiếp `openxml_core.docx_context`, `set_booktabs_borders`, `set_row_cant_split`.
+- `quarto-homework/polish_homework_docx.py`: Thay thế toàn bộ logic hardcode ID quan hệ (`rIdHeader1`) bằng `allocate_safe_rel_id` và `inject_header_footer_parts`, bảo toàn 100% độ nguyên vẹn cấu trúc file DOCX.
+
+---
+
+---
+
+## Phần 6 — Pandoc Lua Filter Chuẩn Hóa AST sang OpenXML `tools/filters/custom_styles.lua`
+
+Bộ lọc Lua Filter `tools/filters/custom_styles.lua` đóng vai trò chốt chặn tại **Tầng 3 (Pandoc AST Layer)**, can thiệp vào cây cú pháp trừu tượng (AST) ngay trước khi Pandoc chuyển giao cấu trúc cho bộ sinh OpenXML (DOCX Writer).
+
+---
+
+### 6.1 Vai trò & Nguyên lý can thiệp ở Tầng 3
+
+1. **Triệt tiêu phụ thuộc regex/chuỗi thô ở Tầng 4:**
+   - Thay vì để Python quét các chuỗi thô dễ vỡ (`"1. Nhân, chia"`, `"Câu 1"`, `"Lũy thừa bậc"`), Lua Filter tự động nhận diện các Div callout (`.callout-note`, `.callout-tip`), custom classes (`.question-card`, `.box-theory`, `.booktabs-table`) và Span inline CSS (`style="color: #FF0000;"`) để gán thuộc tính `custom-style` trực tiếp trong AST.
+   - Khi xuất sang DOCX, Pandoc sẽ sinh ra các thẻ phong cách chuẩn mực `<w:pStyle w:val="TheoryBox"/>`, `<w:rStyle w:val="RedText"/>`. Python Tầng 4 chỉ cần truy vấn theo styleId thay vì so khớp nội dung văn bản thô.
+
+2. **Tự động gắn thuộc tính bảng OpenXML:**
+   - Pandoc mặc định không phát sinh `<w:cantSplit/>` cho hàng bảng. Lua Filter tự động can thiệp vào nút `Table` AST, phát ra cấu trúc `<w:tbl>` chuẩn hóa với:
+     - Mọi hàng (`<w:tr>`) đều có `<w:cantSplit/>` chống rách trang.
+     - Hàng tiêu đề có `<w:tblHeader/>` để Word tự động lặp lại header khi tràn trang, kèm nền xám nhẹ `#F9FAFB`.
+     - Độ rộng chuẩn 9070 dxa (hoặc 9600 dxa với bảng bài tập) và viền Booktabs chuẩn xuất bản (Top/Bottom 1.5pt `#000000`, InsideH 0.5pt `#E5E7EB`, viền dọc rỗng).
+
+---
+
+### 6.2 Bảng quy tắc ánh xạ Div, Span và Table
+
+#### 1. Ánh xạ Khối Div (Paragraph Styles)
+
+| Cú pháp / Lớp Markdown (Div) | Thuộc tính AST `custom-style` | Thẻ OpenXML sinh ra | Mô tả ngữ cảnh sử dụng |
+|---|---|---|---|
+| `::: {.callout-note}` / `::: {.box-theory}` | `TheoryBox` | `<w:pStyle w:val="TheoryBox"/>` | Hộp tóm tắt lý thuyết, ghi nhớ trọng tâm |
+| `::: {.callout-tip}` / `::: {.box-tip}` | `TipBox` | `<w:pStyle w:val="TipBox"/>` | Mẹo giải bài, lưu ý phương pháp |
+| `::: {.callout-warning}` / `::: {.box-warning}` | `WarningBox` | `<w:pStyle w:val="WarningBox"/>` | Cảnh báo lỗi sai phổ biến |
+| `::: {.callout-important}` / `::: {.box-important}` | `ImportantBox` | `<w:pStyle w:val="ImportantBox"/>` | Nội dung quan trọng đặc biệt |
+| `::: {.callout-caution}` / `::: {.box-caution}` | `CautionBox` | `<w:pStyle w:val="CautionBox"/>` | Chú ý cẩn trọng khi thực hiện |
+| `::: {.question-card}` / `::: {.box-question}` | `QuestionCard` | `<w:pStyle w:val="QuestionCard"/>` | Khung thẻ câu hỏi bài tập |
+| `::: {.lead}` | `Lead` | `<w:pStyle w:val="Lead"/>` | Đoạn văn mở đầu nổi bật |
+| `::: {.compact}` | `Compact` | `<w:pStyle w:val="Compact"/>` | Đoạn văn dãn dòng cô đọng |
+| `::: {.custom-style-TenStyle}` | `TenStyle` | `<w:pStyle w:val="TenStyle"/>` | Cú pháp gán style trực tiếp qua tên class |
+
+#### 2. Ánh xạ Đoạn Span & Inline CSS (Character Styles)
+
+| Cú pháp / Lớp Markdown (Span) | Inline CSS tương thích | `custom-style` | Thẻ OpenXML sinh ra |
+|---|---|---|---|
+| `[text]{.red-text}` / `{.red}` | `style="color: #FF0000;"` | `RedText` | `<w:rStyle w:val="RedText"/>` |
+| `[text]{.green-text}` / `{.green}` | `style="color: #008000;"` | `GreenText` | `<w:rStyle w:val="GreenText"/>` |
+| `[text]{.blue-text}` / `{.blue}` | `style="color: #0070C0;"` / `#0D87D3` | `BlueText` | `<w:rStyle w:val="BlueText"/>` |
+| `[text]{.yellow-text}` / `{.yellow}` | `style="color: #FFFF00;"` | `YellowText` | `<w:rStyle w:val="YellowText"/>` |
+| `[text]{.orange-text}` / `{.orange}` | `style="color: #FF6600;"` | `OrangeText` | `<w:rStyle w:val="OrangeText"/>` |
+| `[text]{.muted}` / `{.gray-text}` | `style="color: #666666;"` | `MutedText` | `<w:rStyle w:val="MutedText"/>` |
+| `[text]{.highlight}` / `{.mark}` | `style="background-color: ..."` | `Highlight` | `<w:rStyle w:val="Highlight"/>` |
+| `[text]{.custom-style-TenStyle}` | - | `TenStyle` | `<w:rStyle w:val="TenStyle"/>` |
+
+#### 3. Bảng biểu (Table Elements)
+
+- **Mọi bảng (Mặc định):** Tự động thêm `<w:cantSplit/>` cho mọi hàng, `<w:tblHeader/>` cho hàng tiêu đề, căn giữa (`jc="center"`), đệm ô chuẩn (80 dxa top/bottom, 40 dxa left/right), viền Booktabs 1.5pt đen / 0.5pt xám nhạt.
+- **Lớp `.homework-table` / `.sheet-table`:** Đặt chiều rộng tuyệt đối 9600 dxa (chuẩn phiếu bài tập lề 2.0 cm).
+- **Lớp `.table-bordered` / `.grid-borders`:** Chuyển sang viền ô lưới đầy đủ 1.0pt đen ngoài, 0.5pt xám trong.
+
+---
+
+### 6.3 Hướng dẫn tích hợp vào Quarto / Pandoc Pipeline
+
+#### 1. Cấu hình trực tiếp trong YAML Front-Matter của file `.qmd`:
+
+```yaml
+---
+title: "Tên Tài Liệu"
+format:
+  docx:
+    reference-doc: custom_template.docx
+    filters:
+      - ../tools/filters/custom_styles.lua
+---
+```
+
+#### 2. Sử dụng qua dòng lệnh Pandoc / Quarto CLI:
+
+```bash
+# Quarto CLI:
+quarto render document.qmd --to docx --lua-filter tools/filters/custom_styles.lua
+
+# Pandoc CLI:
+pandoc document.md -o document.docx --reference-doc=template.docx --lua-filter=tools/filters/custom_styles.lua
+```
+
+#### 3. Sử dụng tự động qua Pipeline One-Shot `tools/render_and_compare.sh`:
+
+Script `tools/render_and_compare.sh` đã được tích hợp tự động phát hiện và áp dụng `tools/filters/custom_styles.lua` khi biên dịch:
+
+```bash
+./tools/render_and_compare.sh quarto-demo/document.qmd quarto-demo/custom_vn_template.docx --mode template
+```
+
+---
+
+## Phần 7 — Chưa kiểm chứng được
 
 Các hạng mục và phạm vi chưa thể xác minh tuyệt đối trong môi trường hiện tại do giới hạn dữ liệu khảo sát:
 

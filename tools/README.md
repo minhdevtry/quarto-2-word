@@ -26,7 +26,31 @@ tools/.venv/bin/pip install -r tools/requirements.txt
 
 ## 🚀 Hướng Dẫn Sử Dụng
 
-### 1. `tools/docx2png.py` — Chuyển đổi DOCX sang ảnh PNG từng trang
+### 1. `tools/q2w.py` — CLI Helper Scaffold Mẫu Vàng & Build 1 Lệnh (Mới)
+Công cụ dòng lệnh tổng hợp cung cấp các lệnh tương tác nhanh cho AI Agent và lập trình viên:
+- `list-goldens`: Tra cứu danh mục mẫu vàng từ `goldens/registry.md`.
+- `init`: Tự động nhân bản mẫu vàng, copy reference-doc, script polish, media và sinh file `.qmd` ban đầu.
+- `build`: Tự động gọi `quarto render` và kích hoạt script polish tương ứng.
+- `diff`: Gọi visual diff đối chiếu với template docx.
+
+```bash
+# Liệt kê các mẫu vàng:
+python3 tools/q2w.py list-goldens
+python3 tools/q2w.py list-goldens --json
+
+# Khởi tạo tài liệu mới:
+python3 tools/q2w.py init homework-math7 ./quarto-homework-test "PHIẾU BÀI TẬP SỐ 1"
+
+# Biên dịch Quarto sang Docx kèm Polish tự động:
+python3 tools/q2w.py build ./quarto-homework-test/homework.qmd
+
+# So sánh trực quan thị giác:
+python3 tools/q2w.py diff ./quarto-homework-test/homework.qmd ./quarto-homework-test/homework_template.docx --mode template
+```
+
+---
+
+### 2. `tools/docx2png.py` — Chuyển đổi DOCX sang ảnh PNG từng trang
 Chuyển đổi file `.docx` sang `.pdf` qua LibreOffice Headless (sử dụng UserInstallation độc lập tránh xung đột process), sau đó trích xuất ảnh PNG chất lượng cao chuẩn hóa tên `page-001.png`, `page-002.png`,...
 
 ```bash
@@ -49,35 +73,55 @@ tools/docx2png.py input.docx --out /tmp/pages --keep-pdf
 
 ---
 
-### 2. `tools/compare_pages.py` — So sánh trực quan 2 thư mục ảnh trang
+### 3. `tools/compare_pages.py` — So sánh trực quan 2 thư mục ảnh trang
 So sánh từng cặp trang ảnh giữa file mẫu và file thành phẩm, tính điểm SSIM (0–100%), phát hiện lệch số trang, tô màu tương phản vùng lệch (`diff-*.png`), sinh ảnh đối chiếu 3 cột (`side-*.png`), và xuất báo cáo `report.json` + `report.md`.
 
 ```bash
-# So sánh 2 thư mục ảnh:
+# So sánh 2 thư mục ảnh (chế độ full mặc định):
 tools/compare_pages.py /path/to/template_pages /path/to/candidate_pages --out ./diff_result --threshold 98.0
+
+# So sánh khi mẫu là reference-doc sạch 1 trang (chế độ template):
+tools/compare_pages.py /path/to/template_pages /path/to/candidate_pages --mode template --out ./diff_result
 ```
 
 **Tham số:**
 - `template_dir`: Thư mục chứa ảnh trang file mẫu (`page-001.png`,...).
 - `candidate_dir`: Thư mục chứa ảnh trang file thành phẩm cần kiểm tra.
 - `-o, --out <dir>`: Thư mục lưu kết quả diff và báo cáo (mặc định: `<candidate_dir>/diff`).
-- `-t, --threshold <N>`: Ngưỡng điểm tương đồng đạt chuẩn theo % (mặc định: `98.0`). Exit code trả về `0` nếu đạt, `1` nếu chưa đạt hoặc lệch số trang.
+- `-m, --mode {full, template}`: Chế độ so sánh (mặc định: `full`). Chế độ `template` không phạt điểm 0% cho các trang thừa của thành phẩm so với template sạch 1 trang.
+- `-t, --threshold <N>`: Ngưỡng điểm tương đồng đạt chuẩn theo % (mặc định: `98.0` cho `full`, `80.0` cho `template`). Exit code trả về `0` nếu đạt, `1` nếu chưa đạt hoặc thiếu trang.
 
----
-
-### 3. `tools/render_and_compare.sh` — One-shot Pipeline toàn diện
+### 4. `tools/render_and_compare.sh` — One-shot Pipeline toàn diện
 Quy trình trọn gói 1 lệnh: Biên dịch `.qmd` → Chạy script hậu xử lý XML (nếu có) → Chụp ảnh 2 bên → So sánh → In báo cáo tóm tắt ra màn hình.
 
 ```bash
-# Chạy one-shot cơ bản:
+# Chạy one-shot cơ bản (chế độ full):
 ./tools/render_and_compare.sh document.qmd template.docx
 
-# Chạy kèm script hậu xử lý (polish) và tùy chỉnh ngưỡng:
+# Chạy kèm script hậu xử lý (polish) ở chế độ template:
 ./tools/render_and_compare.sh quarto-homework/homework.qmd quarto-homework/homework_template.docx \
     --polish quarto-homework/polish_homework_docx.py \
-    --out /tmp/hw_compare \
-    --threshold 95.0
+    --mode template \
+    --out /tmp/hw_compare
 ```
+
+---
+
+### 5. `tools/openxml_core.py` — Module lõi thao tác OpenXML thuần Python
+Module độc lập cung cấp các hàm tiện ích can thiệp và chuẩn hóa file `.docx` (XML Package) chỉ dựa trên thư viện chuẩn Python (`xml.etree.ElementTree` + `zipfile`), không phụ thuộc `lxml` hay `python-docx`.
+
+- **Quản lý Package & Relationships**: Tự động giải nén/đóng gói `.docx` (`docx_context`, `pack_docx`, `unpack_docx`), cấp phát an toàn Relationship ID (`allocate_safe_rel_id`), đăng ký quan hệ `_rels` (`add_or_update_relationship`), đăng ký Content-Types (`add_content_type_override`), trích xuất tài nguyên hình ảnh (`extract_media_from_docx`).
+- **Xử lý Bảng & Viền Booktabs**: Chuẩn hóa Booktabs (`set_booktabs_borders`), căn giữa & đặt độ rộng (`set_table_width`), đệm ô (`set_table_margins`, `set_cell_margins`), độ rộng từng cột (`set_column_widths`), chống rách trang (`set_row_cant_split`), lặp tiêu đề bảng (`set_row_header`), màu nền ô (`set_cell_shading`).
+- **Đoạn văn & Chữ**: Khoảng cách dòng & đoạn (`set_paragraph_spacing`), căn lề (`set_paragraph_alignment`), xóa thụt lề thừa (`remove_paragraph_indent`), phông chữ/cỡ chữ/màu sắc (`set_run_font_and_size`).
+- **Header, Footer & Section**: Căn lề trang & header/footer offset (`set_section_margins`), chèn và neo Header/Footer tự động (`inject_header_footer_parts`, `attach_header_footer_to_section`).
+
+---
+
+### 6. `tools/filters/custom_styles.lua` — Pandoc Lua Filter can thiệp AST Tầng 3
+Bộ lọc Lua Filter can thiệp trực tiếp vào Pandoc AST trước khi xuất sang DOCX:
+- **Chuẩn hóa Div**: Tự động nhận diện `.callout-*` (`.callout-note`, `.callout-tip`, `.callout-warning`), `.box-theory`, `.question-card`, `.booktabs-table` và gán thuộc tính `custom-style` trực tiếp trong AST.
+- **Chuẩn hóa Span**: Tự động nhận diện các lớp màu sắc (`.red-text`, `.green-text`, `.blue-text`, `.highlight`) và inline CSS (`style="color: #FF0000;"`) để ánh xạ sang character styles.
+- **Tự động gắn thuộc tính bảng**: Tự động phát sinh `<w:cantSplit/>` cho mọi hàng bảng và `<w:tblHeader/>` cho hàng tiêu đề, xuất bản chuẩn Booktabs.
 
 ---
 

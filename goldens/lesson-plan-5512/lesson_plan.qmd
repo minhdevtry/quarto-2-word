@@ -1,0 +1,117 @@
+---
+title: "KẾ HOẠCH BÀI DẠY: BÀI 1 - TẬP HỢP CÁC SỐ HỮU TỈ"
+format:
+  docx:
+    reference-doc: template.docx
+    number-sections: false
+---
+
+| **Trường:** THCS Chu Văn An<br>**Tổ chuyên môn:** Toán - Tin học | **Giáo viên:** Nguyễn Thị Mai Linh<br>**Môn học:** Toán 7 - Bộ sách Cánh Diều |
+|:---|:---|
+
+<br>
+
+::: {custom-style="Title"}
+**KẾ HOẠCH BÀI DẠY**
+:::
+
+::: {custom-style="Subtitle"}
+**BÀI 1: TẬP HỢP CÁC SỐ HỮU TỈ (Thời lượng: 02 tiết)**
+:::
+
+---
+
+### I. MỤC TIÊU
+
+#### 1. Về kiến thức
+- Nhận biết được số hữu tỉ và lấy được ví dụ về số hữu tỉ.
+- Nhận biết được tập hợp các số hữu tỉ, kí hiệu là $\mathbb{Q}$.
+- Biểu diễn được số hữu tỉ trên trục số; nhận biết được số đối của một số hữu tỉ.
+- So sánh được hai số hữu tỉ bất kỳ.
+
+#### 2. Về năng lực
+- **Năng lực tư duy và lập luận toán học:** Thực hiện được các thao tác tư duy biểu diễn số hữu tỉ dưới dạng phân số tối giản $\frac{a}{b}$ với $a, b \in \mathbb{Z}, b \neq 0$.
+- **Năng lực giải quyết vấn đề toán học:** Vận dụng khái niệm số hữu tỉ và biểu diễn trục số để giải quyết một số bài toán thực tiễn đơn giản (nhiệt độ, độ cao, tài chính).
+- **Năng lực giao tiếp toán học:** Trình bày, trao đổi mạch lạc trong hoạt động nhóm, lắng nghe và phản biện ý kiến của bạn học.
+
+#### 3. Về phẩm chất
+- **Chăm chỉ:** Tích cực phát biểu xây dựng bài, chủ động hoàn thành các nhiệm vụ học tập trên phiếu bài tập.
+- **Trách nhiệm:** Có ý thức hợp tác trong hoạt động nhóm, hỗ trợ bạn cùng tiến bộ.
+
+---
+
+### II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU
+
+1. **Giáo viên:** Kế hoạch bài dạy, bài trình chiếu PowerPoint, thước thẳng chia vạch, máy chiếu, Phiếu học tập số 1 và Phiếu học tập số 2.
+2. **Học sinh:** Sách giáo khoa Toán 7 tập 1, vở ghi bài, đồ dùng học tập (thước kẻ, bút màu, máy tính cầm tay).
+
+---
+
+### III. TIẾN TRÌNH DẠY HỌC
+
+#### 1. Tổng quan các hoạt động dạy học
+
+| Tiến trình hoạt động | Mục tiêu | Nội dung trọng tâm | PP / Kỹ thuật dạy học | Phương án đánh giá |
+|:---|:---|:---|:---|:---|
+| **HĐ 1: Mở đầu** *(7 phút)* | Gợi mở nhu cầu mở rộng tập hợp số từ $\mathbb{Z}$ sang $\mathbb{Q}$ | Tình huống số đo nhiệt độ âm và phân số | Dạy học phát hiện và giải quyết vấn đề | Quan sát thái độ và câu trả lời của HS |
+| **HĐ 2: Hình thành KT** *(45 phút)* | Nắm vững định nghĩa số hữu tỉ, biểu diễn và số đối | Khái niệm số hữu tỉ, biểu diễn trên trục số, so sánh | Thảo luận nhóm, Khăn trải bàn, Trực quan | Đánh giá qua Phiếu học tập số 1 |
+| **HĐ 3: Luyện tập** *(25 phút)* | Thành thạo nhận biết, so sánh số hữu tỉ | Bài tập 1, 2, 3 SGK | Luyện tập cá nhân và bắt cặp đôi | Chấm chữa bài tập trực tiếp |
+| **HĐ 4: Vận dụng** *(13 phút)* | Ứng dụng số hữu tỉ trong bài toán thực tế | Xử lý số liệu chênh lệch nhiệt độ độ cao | Giao nhiệm vụ tự học về nhà | Sản phẩm bài tập về nhà |
+
+: Bảng phân phối tiến trình dạy học chuẩn Công văn 5512 {#tbl-timeline}
+
+{{< pagebreak >}}
+
+#### 2. Các hoạt động dạy học chi tiết
+
+##### Hoạt động 1: Mở đầu / Khởi động (7 phút)
+- **Mục tiêu:** Tạo tâm thế hứng thú học tập, kết nối kiến thức phân số ở lớp 6 với khái niệm số hữu tỉ.
+- **Nội dung:** Quan sát các con số $3;\ -1,5;\ \frac{2}{5};\ 0$ và nhận xét dạng biểu diễn phân số của chúng.
+
+| Hoạt động của Giáo viên & Học sinh | Sản phẩm dự kiến cần đạt |
+|:---|:---|
+| **Bước 1: Chuyển giao nhiệm vụ**<br>- GV trình chiếu slide: *"Các số sau có thể viết được dưới dạng phân số không: $3;\ -1,5;\ 0;\ 2\frac{1}{3}$?"*<br>- GV phát lệnh làm việc cá nhân trong 2 phút.<br><br>**Bước 2: Thực hiện nhiệm vụ**<br>- HS suy nghĩ độc lập, ghi kết quả nháp vào vở.<br>- GV bao quát lớp, hỗ trợ HS còn lúng túng khi đổi số thập phân sang phân số.<br><br>**Bước 3: Báo cáo, thảo luận**<br>- GV gọi 1 HS đại diện lên bảng viết kết quả.<br>- HS cả lớp nhận xét, bổ sung.<br><br>**Bước 4: Kết luận, nhận định**<br>- GV chốt lại kiến thức: Mọi số trên đều viết được dưới dạng $\frac{a}{b}$ với $a, b \in \mathbb{Z}, b \neq 0$. GV dẫn dắt vào bài mới: *Tập hợp các số này gọi là gì?* | **1. Biểu diễn dưới dạng phân số:**<br>- $3 = \frac{3}{1} = \frac{6}{2}$<br>- $-1,5 = -\frac{15}{10} = -\frac{3}{2}$<br>- $0 = \frac{0}{1} = \frac{0}{2}$<br>- $2\frac{1}{3} = \frac{7}{3}$<br><br>**2. Nhận xét:**<br>Các số nguyên, số thập phân, hỗn số đều có thể viết được dưới dạng phân số $\frac{a}{b}$ với $a, b \in \mathbb{Z}, b \neq 0$. |
+
+: Tiến trình Hoạt động 1: Mở đầu và Khởi động {#tbl-act1}
+
+<br>
+
+##### Hoạt động 2: Hình thành kiến thức mới (45 phút)
+
+###### 1. Khái niệm số hữu tỉ và tập hợp $\mathbb{Q}$
+- **Mục tiêu:** HS phát biểu được định nghĩa số hữu tỉ, kí hiệu tập hợp $\mathbb{Q}$.
+- **Nội dung:** Tìm hiểu định nghĩa số hữu tỉ, phân biệt các tập hợp số $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q}$.
+
+| Hoạt động của Giáo viên & Học sinh | Sản phẩm dự kiến cần đạt |
+|:---|:---|
+| **Bước 1: Chuyển giao nhiệm vụ**<br>- GV yêu cầu HS đọc khung kiến thức SGK trang 6 và trả lời câu hỏi: *Thế nào là số hữu tỉ? Kí hiệu tập hợp số hữu tỉ là gì?*<br>- Cho HS hoàn thành bài tập nhanh: Điền kí hiệu $\in, \notin, \subset$ thích hợp vào ô trống.<br><br>**Bước 2: Thực hiện nhiệm vụ**<br>- HS làm việc theo cặp đôi trong 3 phút.<br>- GV quan sát, hướng dẫn các cặp gặp khó khăn.<br><br>**Bước 3: Báo cáo, thảo luận**<br>- Đại diện 2 cặp HS trình bày định nghĩa và kết quả điền kí hiệu.<br>- HS khác đối chiếu, nhận xét.<br><br>**Bước 4: Kết luận, nhận định**<br>- GV chính xác hóa khái niệm số hữu tỉ.<br>- GV nhấn mạnh mối quan hệ: $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q}$. | **I. Khái niệm số hữu tỉ:**<br>- **Định nghĩa:** Số hữu tỉ là số viết được dưới dạng phân số $\frac{a}{b}$ với $a, b \in \mathbb{Z}, b \neq 0$.<br>- **Tập hợp:** Tập hợp các số hữu tỉ được kí hiệu là $\mathbb{Q}$.<br><br>**Ví dụ 1:**<br>- Các số $-3;\ 0,25;\ -\frac{4}{7}$ là các số hữu tỉ.<br>- $-3 \in \mathbb{Q};\ \frac{5}{0} \notin \mathbb{Q}$.<br>- Quan hệ: $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q}$. |
+
+: Tiến trình Hoạt động 2: Khái niệm số hữu tỉ {#tbl-act2}
+
+{{< pagebreak >}}
+
+##### Hoạt động 3: Luyện tập (25 phút)
+- **Mục tiêu:** Củng cố kĩ năng biểu diễn số hữu tỉ và so sánh hai số hữu tỉ.
+- **Nội dung:** Giải các bài tập 1, 2, 3 trong Phiếu học tập số 1.
+
+| Hoạt động của Giáo viên & Học sinh | Sản phẩm dự kiến cần đạt |
+|:---|:---|
+| **Bước 1: Chuyển giao nhiệm vụ**<br>- GV chia lớp thành 4 nhóm tương ứng 4 tổ.<br>- Giao nhiệm vụ giải Bài 1 (Tổ 1, 2) và Bài 2 (Tổ 3, 4) trên bảng phụ nhóm.<br><br>**Bước 2: Thực hiện nhiệm vụ**<br>- Các nhóm thảo luận, thống nhất đáp án và ghi lên bảng phụ trong 7 phút.<br>- GV theo dõi, hỗ trợ kỹ thuật làm bài.<br><br>**Bước 3: Báo cáo, thảo luận**<br>- Các nhóm treo bảng phụ lên vị trí được phân công.<br>- Tiến hành chấm chéo theo kỹ thuật Phòng tranh (Gallery Walk).<br><br>**Bước 4: Kết luận, nhận định**<br>- GV nhận xét chung, sửa lỗi sai điển hình về quy đồng mẫu số âm. | **Bài 1:** Các số hữu tỉ trong dãy là: $-5;\ \frac{3}{4};\ -1,2;\ 0$.<br><br>**Bài 2: So sánh:**<br>a) $-\frac{2}{3}$ và $-\frac{4}{5}$:<br>Ta có: $-\frac{2}{3} = -\frac{10}{15}$; $-\frac{4}{5} = -\frac{12}{15}$.<br>Vì $-10 > -12$ nên $-\frac{2}{3} > -\frac{4}{5}$.<br><br>b) $0,75$ và $\frac{3}{4}$:<br>Vì $0,75 = \frac{75}{100} = \frac{3}{4}$ nên hai số bằng nhau. |
+
+: Tiến trình Hoạt động 3: Luyện tập củng cố {#tbl-act3}
+
+---
+
+### IV. HỒ SƠ DẠY HỌC / PHỤ LỤC
+
+::: {.callout-note}
+### PHIẾU HỌC TẬP SỐ 1: TẬP HỢP SỐ HỮU TỈ $\mathbb{Q}$
+**Họ và tên học sinh:** ..................................................... **Lớp:** 7A...
+
+**Câu 1:** Trong các khẳng định sau, khẳng định nào đúng, khẳng định nào sai?
+a) Số $0$ vừa là số hữu tỉ dương vừa là số hữu tỉ âm. [ &nbsp;&nbsp;&nbsp;&nbsp; ]\
+b) Số đối của $-\frac{5}{9}$ là $\frac{5}{9}$. [ &nbsp;&nbsp;&nbsp;&nbsp; ]\
+c) Mọi số tự nhiên đều là số hữu tỉ. [ &nbsp;&nbsp;&nbsp;&nbsp; ]
+
+**Câu 2:** Biểu diễn các số hữu tỉ sau trên cùng một trục số: $-\frac{3}{2};\ 0;\ 1;\ \frac{5}{2}$.
+:::

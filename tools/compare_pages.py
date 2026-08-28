@@ -318,31 +318,37 @@ def create_missing_page_entry(page_num, is_template_missing, out_dir):
     }
 
 
-def generate_reports(results, out_dir, template_dir, candidate_dir, threshold):
+def generate_reports(results, out_dir, template_dir, candidate_dir, threshold, mode="full"):
     """Generate report.json and report.md."""
     out_dir = Path(out_dir)
 
     total_template = results["template_pages"]
     total_candidate = results["candidate_pages"]
-    page_count_match = total_template == total_candidate
+    page_count_match = (total_template == total_candidate) if mode == "full" else (total_candidate >= total_template)
     pages_data = results["pages"]
 
-    # Calculate overall score and worst page
-    valid_scores = [p["score"] for p in pages_data]
+    # Calculate overall score and worst page among evaluated pages
+    valid_scores = [p["score"] for p in pages_data if p.get("score") is not None]
     overall_score = round(float(np.mean(valid_scores)), 2) if valid_scores else 0.0
 
-    worst_page_entry = min(pages_data, key=lambda p: p["score"]) if pages_data else None
+    scored_pages = [p for p in pages_data if p.get("score") is not None]
+    worst_page_entry = min(scored_pages, key=lambda p: p["score"]) if scored_pages else None
     worst_page = worst_page_entry["page"] if worst_page_entry else None
     worst_score = worst_page_entry["score"] if worst_page_entry else 0.0
 
     # Also find worst compared page with image (score > 0) if worst_page is missing/extra
-    compared_pages = [p for p in pages_data if p["status"] not in ("MISSING_PAGE", "EXTRA_PAGE")]
+    compared_pages = [p for p in pages_data if p["status"] not in ("MISSING_PAGE", "EXTRA_PAGE", "INFO", "SKIPPED")]
     worst_compared_entry = min(compared_pages, key=lambda p: p["score"]) if compared_pages else None
 
-    all_pages_passed = all(p["status"] == "PASS" for p in pages_data)
+    if mode == "template":
+        all_pages_passed = all(p["status"] == "PASS" for p in pages_data if p["status"] not in ("INFO", "SKIPPED"))
+    else:
+        all_pages_passed = all(p["status"] == "PASS" for p in pages_data)
+
     passed = bool(page_count_match and all_pages_passed and overall_score >= threshold)
 
     summary = {
+        "mode": mode,
         "template_dir": str(template_dir),
         "candidate_dir": str(candidate_dir),
         "template_pages": total_template,
@@ -363,12 +369,18 @@ def generate_reports(results, out_dir, template_dir, candidate_dir, threshold):
 
     # 2. Write report.md
     status_badge = "✅ **PASS (ĐẠT)**" if passed else "❌ **FAIL (CHƯA ĐẠT)**"
-    page_match_str = f"{total_template} trang vs {total_candidate} trang" + (" (Khớp)" if page_count_match else " ⚠️ **(Lệch số trang!)**")
+    if mode == "template":
+        page_match_str = f"{total_template} trang mẫu vs {total_candidate} trang thành phẩm" + (" (Hợp lệ cho Template)" if page_count_match else " ⚠️ **(Thiếu trang so với mẫu!)**")
+        mode_desc = "- **Chế độ so sánh**: `template` (So sánh mẫu reference-doc, bỏ qua phạt điểm trang nội dung sinh thêm)"
+    else:
+        page_match_str = f"{total_template} trang vs {total_candidate} trang" + (" (Khớp)" if page_count_match else " ⚠️ **(Lệch số trang!)**")
+        mode_desc = "- **Chế độ so sánh**: `full` (So sánh đối chiếu toàn bộ từng trang)"
 
     md_lines = [
         "# 📊 Báo Cáo So Sánh Trực Quan DOCX",
         "",
         f"- **Kết quả tổng quan**: {status_badge}",
+        mode_desc,
         f"- **Điểm tương đồng trung bình**: **`{overall_score:.2f}%`** (Ngưỡng yêu cầu: `{threshold:.1f}%`)",
         f"- **Số trang (Mẫu ↔ Thành phẩm)**: {page_match_str}",
         f"- **Trang lệch nhiều nhất**: **Trang {worst_page}** (`{worst_score:.2f}%`)",
@@ -384,10 +396,16 @@ def generate_reports(results, out_dir, template_dir, candidate_dir, threshold):
         p_score = p["score"]
         p_status = p["status"]
         p_diff_pct = p.get("diff_pixel_pct", 0.0)
-        status_icon = "✅ PASS" if p_status == "PASS" else f"❌ {p_status}"
+
+        if p_status == "PASS":
+            status_icon = "✅ PASS"
+        elif p_status in ("INFO", "SKIPPED"):
+            status_icon = "ℹ️ INFO"
+        else:
+            status_icon = f"❌ {p_status}"
 
         boxes = p.get("diff_boxes", [])
-        if p_status in ("MISSING_PAGE", "EXTRA_PAGE"):
+        if p_status in ("MISSING_PAGE", "EXTRA_PAGE", "INFO", "SKIPPED"):
             loc_summary = p.get("note", "Lệch toàn bộ trang")
         elif not boxes:
             loc_summary = "Khớp chuẩn, không lệch đáng kể"
@@ -396,8 +414,10 @@ def generate_reports(results, out_dir, template_dir, candidate_dir, threshold):
             loc_summary = f"{len(boxes)} vùng: " + "; ".join(top_locs)
 
         side_img_name = p.get("side_image") or "-"
+        score_str = f"**{p_score:.2f}%**" if p_score is not None else "`N/A`"
+        diff_str = f"`{p_diff_pct:.2f}%`" if p_diff_pct is not None else "`-`"
         md_lines.append(
-            f"| **Trang {p_num:02d}** | **{p_score:.2f}%** | {status_icon} | `{p_diff_pct:.2f}%` | {loc_summary} | `{side_img_name}` |"
+            f"| **Trang {p_num:02d}** | {score_str} | {status_icon} | {diff_str} | {loc_summary} | `{side_img_name}` |"
         )
 
     md_lines.append("")
@@ -405,10 +425,13 @@ def generate_reports(results, out_dir, template_dir, candidate_dir, threshold):
     md_lines.append("")
 
     if passed:
-        md_lines.append("🎉 Tài liệu thành phẩm đã đạt chuẩn tương đồng thị giác cao so với file mẫu.")
+        md_lines.append("🎉 Tài liệu thành phẩm đã đạt chuẩn tương đồng thị giác so với file mẫu.")
     else:
         if not page_count_match:
-            md_lines.append(f"- ⚠️ **Lệch số lượng trang**: Mẫu có `{total_template}` trang nhưng thành phẩm tạo ra `{total_candidate}` trang. Cần kiểm tra lại ngắt trang (`keepNext`, `cantSplit`, margins hoặc cỡ chữ).")
+            if mode == "full":
+                md_lines.append(f"- ⚠️ **Lệch số lượng trang**: Mẫu có `{total_template}` trang nhưng thành phẩm tạo ra `{total_candidate}` trang. Cần kiểm tra lại ngắt trang (`keepNext`, `cantSplit`, margins hoặc cỡ chữ).")
+            else:
+                md_lines.append(f"- ⚠️ **Thiếu số lượng trang**: Thành phẩm tạo ra `{total_candidate}` trang ít hơn mẫu `{total_template}` trang.")
         
         target_eval_entry = worst_compared_entry if worst_compared_entry else worst_page_entry
         if target_eval_entry:
@@ -437,14 +460,19 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Examples:
   %(prog)s /tmp/template_pages /tmp/rendered_pages --out ./diff_report --threshold 98.0
+  %(prog)s /tmp/template_pages /tmp/rendered_pages --mode template --out ./diff_report
 """
     )
     parser.add_argument("template_dir", help="Directory containing template page images")
     parser.add_argument("candidate_dir", help="Directory containing candidate/rendered page images")
     parser.add_argument("-o", "--out", default=None, help="Output directory for diff images and reports (default: candidate_dir/diff)")
-    parser.add_argument("-t", "--threshold", type=float, default=98.0, help="Similarity percentage threshold (default: 98.0)")
+    parser.add_argument("-m", "--mode", choices=["full", "template"], default="full", help="Comparison mode: 'full' for exact page-by-page match, 'template' for reference-doc/style verification without penalizing candidate extra pages (default: full)")
+    parser.add_argument("-t", "--threshold", type=float, default=None, help="Similarity percentage threshold (default: 98.0 for full, 80.0 for template)")
 
     args = parser.parse_args()
+
+    mode = args.mode
+    threshold = args.threshold if args.threshold is not None else (80.0 if mode == "template" else 98.0)
 
     template_dir = Path(args.template_dir).resolve()
     candidate_dir = Path(args.candidate_dir).resolve()
@@ -455,10 +483,11 @@ def main():
     template_pages = find_page_images(template_dir)
     candidate_pages = find_page_images(candidate_dir)
 
+    print(f"[compare_pages] Mode:            {mode}")
     print(f"[compare_pages] Template pages:  {len(template_pages)} (from {template_dir})")
     print(f"[compare_pages] Candidate pages: {len(candidate_pages)} (from {candidate_dir})")
     print(f"[compare_pages] Output dir:      {out_dir}")
-    print(f"[compare_pages] Threshold:       {args.threshold:.1f}%")
+    print(f"[compare_pages] Threshold:       {threshold:.1f}%")
 
     all_page_nums = sorted(set(template_pages.keys()) | set(candidate_pages.keys()))
     if not all_page_nums:
@@ -479,7 +508,7 @@ def main():
                 diff_img_path,
                 side_img_path,
                 page_num=p_num,
-                threshold=args.threshold
+                threshold=threshold
             )
             page_results.append(res)
             print(f"  -> Page {p_num:02d}: Score = {res['score']:.2f}% ({res['status']}) | Diff Pixels: {res['diff_pixel_pct']:.2f}%")
@@ -488,9 +517,24 @@ def main():
             page_results.append(res)
             print(f"  -> Page {p_num:02d}: MISSING IN CANDIDATE (Score = 0.0%)")
         else:
-            res = create_missing_page_entry(p_num, is_template_missing=True, out_dir=out_dir)
-            page_results.append(res)
-            print(f"  -> Page {p_num:02d}: EXTRA IN CANDIDATE (Score = 0.0%)")
+            if mode == "template":
+                res = {
+                    "page": p_num,
+                    "score": None,
+                    "diff_pixel_pct": None,
+                    "status": "INFO",
+                    "note": "Trang nội dung sinh thêm từ mẫu (Bỏ qua so sánh điểm ở chế độ template)",
+                    "diff_boxes_count": 0,
+                    "diff_boxes": [],
+                    "diff_image": None,
+                    "side_image": None,
+                }
+                page_results.append(res)
+                print(f"  -> Page {p_num:02d}: EXTRA IN CANDIDATE (Template mode: Skipped score penalty)")
+            else:
+                res = create_missing_page_entry(p_num, is_template_missing=True, out_dir=out_dir)
+                page_results.append(res)
+                print(f"  -> Page {p_num:02d}: EXTRA IN CANDIDATE (Score = 0.0%)")
 
     raw_results = {
         "template_pages": len(template_pages),
@@ -503,11 +547,13 @@ def main():
         out_dir,
         template_dir,
         candidate_dir,
-        args.threshold
+        threshold,
+        mode=mode
     )
 
     print("\n=== SUMMARY REPORT ===")
-    print(f"Overall Score:    {summary['overall_score']:.2f}% (Threshold: {args.threshold:.1f}%)")
+    print(f"Mode:             {summary['mode']}")
+    print(f"Overall Score:    {summary['overall_score']:.2f}% (Threshold: {threshold:.1f}%)")
     print(f"Page Count Match: {summary['page_count_match']} ({summary['template_pages']} vs {summary['candidate_pages']})")
     print(f"Worst Page:       Page {summary['worst_page']} ({summary['worst_score']:.2f}%)")
     print(f"Result:           {'PASSED' if summary['passed'] else 'FAILED'}")

@@ -50,7 +50,9 @@ flowchart TD
 ### Bước 1 — Tra Cứu & Chọn Mẫu Vàng
 1. Đọc file [`goldens/registry.md`](file:///home/minhdn3/Documents/quarto-2-word/goldens/registry.md) để đối chiếu yêu cầu của người dùng với các mẫu vàng hiện có:
    - Phiếu bài tập, tài liệu học tập, đề thi trắc nghiệm/tự luận $\to$ Chọn `homework-math7` (`quarto-homework/`).
-   - Báo cáo NCKH, tài liệu kỹ thuật, văn bản hành chính quy chuẩn VN $\to$ Chọn `academic-report-vn` (`quarto-demo/`).
+   - Báo cáo NCKH, tài liệu kỹ thuật, văn bản học thuật quy chuẩn VN $\to$ Chọn `academic-report-vn` (`quarto-demo/`).
+   - Văn bản hành chính nhà nước (Kế hoạch, Quyết định, Công văn, Tờ trình) $\to$ Chọn `administrative-vn-nd30` (`goldens/administrative-vn-nd30/`).
+   - Kế hoạch bài dạy / Giáo án sư phạm chuẩn CV 5512/BGDĐT $\to$ Chọn `lesson-plan-5512` (`goldens/lesson-plan-5512/`).
 2. Nếu yêu cầu người dùng thuộc loại tài liệu hoàn toàn mới chưa có trong registry $\to$ Thông báo cho người dùng và chuyển sang kích hoạt skill `docx-template-to-qmd`.
 
 > **Tiêu chí hoàn thành Bước 1 (Completion Criterion)**: Xác định chính xác mã mẫu vàng (`golden_id`) và đường dẫn thư mục bộ khung nguồn.
@@ -77,6 +79,12 @@ cp <source-dir>/<source>.qmd <document-dir>/<name>.qmd
 
 3. Cập nhật đường dẫn `reference-doc` trong YAML front-matter của `<name>.qmd` trỏ tới `<name>_template.docx` tương ứng.
 
+> **Lưu ý quan trọng về đồng bộ tên Template**:
+> Nên giữ nguyên tên file template chuẩn gốc (ví dụ `homework_template.docx` hoặc `custom_vn_template.docx`) hoặc nếu đổi tên, phải đảm bảo tên file template đồng bộ chính xác 100% trên cả 3 vị trí:
+> 1. Tên file template vật lý trong thư mục `<document-dir>/`
+> 2. Cấu hình `reference-doc: <name>_template.docx` trong YAML front-matter của `<name>.qmd`
+> 3. Đường dẫn template trong script `polish_<name>_docx.py` (khi script có logic đọc/fallback template mẫu).
+
 > **Tiêu chí hoàn thành Bước 2 (Completion Criterion)**: Thư mục `<document-dir>` chứa đầy đủ file QMD, file template docx, script polish và thư mục `media/`.
 
 ---
@@ -101,6 +109,9 @@ cp <source-dir>/<source>.qmd <document-dir>/<name>.qmd
    - Giữ nguyên các tiền tố biểu tượng và màu sắc của các phương án trắc nghiệm: `[**Ⓐ**]{style="color: #0070C0;"}`, `[**Ⓑ**]{style="color: #FF0000;"}` (phương án đúng có thể đánh dấu đỏ nếu là tài liệu hướng dẫn/đáp án).
    - Đảm bảo bảng đáp án có số cột khớp với tổng số câu hỏi.
    - Không tự ý xóa bỏ các thuộc tính style bọc ngoài (như `::: {custom-style="..."}`).
+
+> **Lưu ý quan trọng về LaTeX Math & Raw Strings**:
+> Khi agent hoặc script Python/NodeJS sinh nội dung `.qmd` tự động, bắt buộc dùng raw string (`r'...'` hoặc `r"""..."""`) cho các biểu thức LaTeX chứa `\frac`, `\mathbb`, `\implies`, `\left`, `\right` để tránh bị Python escape thành ký tự điều khiển (ví dụ `\f` thành form feed `\x0c`), khiến Pandoc không parse được công thức toán và in mã nguồn thô ra văn bản.
 
 > **Tiêu chí hoàn thành Bước 4 (Completion Criterion)**: File `<name>.qmd` chứa toàn bộ nội dung mới và tuân thủ 100% cú pháp của hợp đồng cấu trúc.
 
