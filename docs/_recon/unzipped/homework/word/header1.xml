@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" 
+       xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" 
+       xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" 
+       xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" 
+       xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+  <w:tbl>
+    <w:tblPr>
+      <w:tblStyle w:val="Table"/>
+      <w:tblW w:w="9600" w:type="dxa"/>
+      <w:jc w:val="center"/>
+      <w:tblBorders>
+        <w:top w:val="none"/>
+        <w:left w:val="none"/>
+        <w:bottom w:val="single" w:sz="6" w:space="0" w:color="0000CC"/>
+        <w:right w:val="none"/>
+        <w:insideH w:val="none"/>
+        <w:insideV w:val="none"/>
+      </w:tblBorders>
+    </w:tblPr>
+    <w:tblGrid>
+      <w:gridCol w:w="6800"/>
+      <w:gridCol w:w="2800"/>
+    </w:tblGrid>
+    <w:tr>
+      <w:trPr>
+        <w:cantSplit/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="6800" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:tcMar>
+            <w:top w:w="0" w:type="dxa"/>
+            <w:bottom w:w="40" w:type="dxa"/>
+            <w:left w:w="0" w:type="dxa"/>
+            <w:right w:w="0" w:type="dxa"/>
+          </w:tcMar>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:before="0" w:after="0"/>
+            <w:jc w:val="left"/>
+          </w:pPr>
+          <w:r>
+            <w:drawing>
+              <wp:inline distT="0" distB="0" distL="0" distR="0">
+                <wp:extent cx="450000" cy="225000"/>
+                <wp:docPr id="1" name="BookIcon"/>
+                <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+                <a:graphic>
+                  <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                    <pic:pic>
+                      <pic:nvPicPr>
+                        <pic:cNvPr id="1" name="BookIcon"/>
+                        <pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr>
+                      </pic:nvPicPr>
+                      <pic:blipFill>
+                        <a:blip r:embed="rId1"/>
+                        <a:stretch><a:fillRect/></a:stretch>
+                      </pic:blipFill>
+                      <pic:spPr>
+                        <a:xfrm><a:off x="0" y="0"/><a:ext cx="450000" cy="225000"/></a:xfrm>
+                        <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                      </pic:spPr>
+                    </pic:pic>
+                  </a:graphicData>
+                </a:graphic>
+              </wp:inline>
+            </w:drawing>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="Palatino Linotype" w:hAnsi="Palatino Linotype"/>
+              <w:b/>
+              <w:color w:val="0000CC"/>
+              <w:sz w:val="21"/>
+            </w:rPr>
+            <w:t xml:space="preserve">  PHIẾU BÀI TẬP TOÁN 7 CÔ LINH ORI</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="2800" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:tcMar>
+            <w:top w:w="0" w:type="dxa"/>
+            <w:bottom w:w="40" w:type="dxa"/>
+            <w:left w:w="0" w:type="dxa"/>
+            <w:right w:w="0" w:type="dxa"/>
+          </w:tcMar>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:before="0" w:after="0"/>
+            <w:jc w:val="right"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="Palatino Linotype" w:hAnsi="Palatino Linotype"/>
+              <w:b/>
+              <w:color w:val="0000CC"/>
+              <w:sz w:val="20"/>
+            </w:rPr>
+            <w:t xml:space="preserve">Trang </w:t>
+          </w:r>
+          <w:fldSimple w:instr="PAGE">
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Palatino Linotype" w:hAnsi="Palatino Linotype"/>
+                <w:b/>
+                <w:color w:val="0000CC"/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t>1</w:t>
+            </w:r>
+          </w:fldSimple>
+          <w:r>
+            <w:t xml:space="preserve"> </w:t>
+          </w:r>
+          <w:r>
+            <w:drawing>
+              <wp:inline distT="0" distB="0" distL="0" distR="0">
+                <wp:extent cx="1000000" cy="200000"/>
+                <wp:docPr id="2" name="RibbonIcon"/>
+                <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+                <a:graphic>
+                  <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                    <pic:pic>
+                      <pic:nvPicPr>
+                        <pic:cNvPr id="2" name="RibbonIcon"/>
+                        <pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr>
+                      </pic:nvPicPr>
+                      <pic:blipFill>
+                        <a:blip r:embed="rId2"/>
+                        <a:stretch><a:fillRect/></a:stretch>
+                      </pic:blipFill>
+                      <pic:spPr>
+                        <a:xfrm><a:off x="0" y="0"/><a:ext cx="1000000" cy="200000"/></a:xfrm>
+                        <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                      </pic:spPr>
+                    </pic:pic>
+                  </a:graphicData>
+                </a:graphic>
+              </wp:inline>
+            </w:drawing>
+          </w:r>
+        </w:p>
+      </w:tc>
+    </w:tr>
+  </w:tbl>
+</w:hdr>

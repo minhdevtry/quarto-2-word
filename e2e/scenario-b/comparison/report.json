@@ -1,0 +1,231 @@
+{
+  "template_dir": "/home/minhdn3/Documents/quarto-2-word/quarto-homework-so-thap-phan/preview",
+  "candidate_dir": "/home/minhdn3/Documents/quarto-2-word/e2e/scenario-b/preview",
+  "template_pages": 6,
+  "candidate_pages": 5,
+  "page_count_match": false,
+  "threshold": 95.0,
+  "overall_score": 81.45,
+  "worst_page": 6,
+  "worst_score": 0.0,
+  "passed": false,
+  "pages": [
+    {
+      "page": 1,
+      "score": 88.73,
+      "diff_pixel_pct": 3.62,
+      "status": "FAIL",
+      "size_adjusted": false,
+      "template_size": [
+        1241,
+        1754
+      ],
+      "candidate_size": [
+        1241,
+        1754
+      ],
+      "diff_boxes_count": 11,
+      "diff_boxes": [
+        {
+          "id": 1,
+          "x1": 136,
+          "y1": 369,
+          "x2": 808,
+          "y2": 416,
+          "width": 672,
+          "height": 47,
+          "area": 31584,
+          "location": "Nửa trên trang (Thân bài) (ở giữa)"
+        },
+        {
+          "id": 2,
+          "x1": 126,
+          "y1": 446,
+          "x2": 1087,
+          "y2": 526,
+          "width": 961,
+          "height": 80,
+          "area": 76880,
+          "location": "Nửa trên trang (Thân bài) (ở giữa)"
+        },
+        {
+          "id": 3,
+          "x1": 1025,
+          "y1": 548,
+          "x2": 1107,
+          "y2": 585,
+          "width": 82,
+          "height": 37,
+          "area": 3034,
+          "location": "Nửa trên trang (Thân bài) (bên phải)"
+        },
+        {
+          "id": 4,
+          "x1": 897,
+          "y1": 642,
+          "x2": 1110,
+          "y2": 688,
+          "width": 213,
+          "height": 46,
+          "area": 9798,
+          "location": "Nửa trên trang (Thân bài) (bên phải)"
+        },
+        {
+          "id": 5,
+          "x1": 377,
+          "y1": 771,
+          "x2": 690,
+          "y2": 818,
+          "width": 313,
+          "height": 47,
+          "area": 14711,
+          "location": "Giữa trang (Thân bài / Bảng) (ở giữa)"
+        },
+        {
+          "id": 6,
+          "x1": 368,
+          "y1": 847,
+          "x2": 733,
+          "y2": 894,
+          "width": 365,
+          "height": 47,
+          "area": 17155,
+          "location": "Giữa trang (Thân bài / Bảng) (ở giữa)"
+        },
+        {
+          "id": 7,
+          "x1": 126,
+          "y1": 1009,
+          "x2": 1103,
+          "y2": 1113,
+          "width": 977,
+          "height": 104,
+          "area": 101608,
+          "location": "Giữa trang (Thân bài / Bảng) (ở giữa)"
+        },
+        {
+          "id": 8,
+          "x1": 110,
+          "y1": 1111,
+          "x2": 1131,
+          "y2": 1379,
+          "width": 1021,
+          "height": 268,
+          "area": 273628,
+          "location": "Nửa dưới trang (Thân bài / Bài tập) (ở giữa)"
+        },
+        {
+          "id": 9,
+          "x1": 110,
+          "y1": 1398,
+          "x2": 1130,
+          "y2": 1534,
+          "width": 1020,
+          "height": 136,
+          "area": 138720,
+          "location": "Nửa dưới trang (Thân bài / Bài tập) (ở giữa)"
+        },
+        {
+          "id": 10,
+          "x1": 449,
+          "y1": 1466,
+          "x2": 525,
+          "y2": 1542,
+          "width": 76,
+          "height": 76,
+          "area": 5776,
+          "location": "Nửa dưới trang (Thân bài / Bài tập) (ở giữa)"
+        }
+      ],
+      "diff_image": "diff-001.png",
+      "side_image": "side-001.png"
+    },
+    {
+      "page": 2,
+      "score": 100.0,
+      "diff_pixel_pct": 0.0,
+      "status": "PASS",
+      "size_adjusted": false,
+      "template_size": [
+        1241,
+        1754
+      ],
+      "candidate_size": [
+        1241,
+        1754
+      ],
+      "diff_boxes_count": 0,
+      "diff_boxes": [],
+      "diff_image": "diff-002.png",
+      "side_image": "side-002.png"
+    },
+    {
+      "page": 3,
+      "score": 100.0,
+      "diff_pixel_pct": 0.0,
+      "status": "PASS",
+      "size_adjusted": false,
+      "template_size": [
+        1241,
+        1754
+      ],
+      "candidate_size": [
+        1241,
+        1754
+      ],
+      "diff_boxes_count": 0,
+      "diff_boxes": [],
+      "diff_image": "diff-003.png",
+      "side_image": "side-003.png"
+    },
+    {
+      "page": 4,
+      "score": 100.0,
+      "diff_pixel_pct": 0.0,
+      "status": "PASS",
+      "size_adjusted": false,
+      "template_size": [
+        1241,
+        1754
+      ],
+      "candidate_size": [
+        1241,
+        1754
+      ],
+      "diff_boxes_count": 0,
+      "diff_boxes": [],
+      "diff_image": "diff-004.png",
+      "side_image": "side-004.png"
+    },
+    {
+      "page": 5,
+      "score": 100.0,
+      "diff_pixel_pct": 0.0,
+      "status": "PASS",
+      "size_adjusted": false,
+      "template_size": [
+        1241,
+        1754
+      ],
+      "candidate_size": [
+        1241,
+        1754
+      ],
+      "diff_boxes_count": 0,
+      "diff_boxes": [],
+      "diff_image": "diff-005.png",
+      "side_image": "side-005.png"
+    },
+    {
+      "page": 6,
+      "score": 0.0,
+      "diff_pixel_pct": 100.0,
+      "status": "MISSING_PAGE",
+      "note": "Trang thiếu ở thành phẩm (Mẫu có nhưng thành phẩm không có)",
+      "diff_boxes_count": 0,
+      "diff_boxes": [],
+      "diff_image": null,
+      "side_image": null
+    }
+  ]
+}

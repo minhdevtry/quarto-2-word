@@ -1,0 +1,156 @@
+---
+format:
+  docx:
+    reference-doc: homework_template.docx
+    number-sections: false
+---
+
+::: {custom-style="Normal"}
+![](media/image1.jpeg){width="1.20in" fig-align="right"}
+:::
+
+::: {custom-style="Title"}
+**SỐ THẬP PHÂN HỮU HẠN VÀ VÔ HẠN TUẦN HOÀN**
+:::
+
+![](media/image3.png){width="1.85in"}
+
+[**1. Số thập phân hữu hạn và vô hạn tuần hoàn**]{style="color: #FF0000; font-weight: bold; font-size: 11.5pt;"}
+
+::: {.callout-note icon=false}
+![](media/image8.png){width="0.35in"} &nbsp; Khái niệm và điều kiện biểu diễn một phân số tối giản dưới dạng số thập phân:\
+\
+[**➤**]{style="color: #FF0000;"} Nếu một phân số tối giản với mẫu dương **không có ước nguyên tố nào khác 2 và 5** thì phân số đó viết được dưới dạng **số thập phân hữu hạn**.\
+\
+[**➤**]{style="color: #FF0000;"} Nếu một phân số tối giản với mẫu dương **có ước nguyên tố khác 2 và 5** thì phân số đó viết được dưới dạng **số thập phân vô hạn tuần hoàn**.
+:::
+
+[**2. Biểu diễn số hữu tỉ dưới dạng số thập phân**]{style="color: #FF0000; font-weight: bold; font-size: 11.5pt;"}
+
+::: {.callout-note icon=false}
+![](media/image14.png){width="0.35in"} &nbsp; Mối liên hệ giữa số hữu tỉ và số thập phân:\
+\
+[**➤**]{style="color: #FF0000;"} Mỗi số hữu tỉ đều được biểu diễn bởi một số thập phân hữu hạn hoặc vô hạn tuần hoàn.\
+\
+[**➤**]{style="color: #FF0000;"} Ngược lại, mỗi số thập phân hữu hạn hoặc vô hạn tuần hoàn đều biểu diễn một số hữu tỉ.\
+\
+[**➤**]{style="color: #FF0000;"} Ký hiệu chu kỳ đặt trong dấu ngoặc đơn: Ví dụ $\frac{1}{3} = 0.333\ldots = 0.(3)$; $\frac{5}{6} = 0.833\ldots = 0.8(3)$.
+:::
+
+![](media/image15.png){width="0.25in"} &nbsp; [*Quy tắc làm tròn số:]{style="color: #FF6600; font-weight: bold;"}
+
+[**➤**]{style="color: #FF0000;"} Nếu chữ số đầu tiên bỏ đi nhỏ hơn $5$ thì ta giữ nguyên bộ phận còn lại.\
+\
+[**➤**]{style="color: #FF0000;"} Nếu chữ số đầu tiên bỏ đi lớn hơn hoặc bằng $5$ thì ta cộng thêm $1$ vào chữ số cuối cùng của bộ phận còn lại.
+
+![](media/image22.png){width="1.85in"} ![](media/image23.png){width="0.38in"}
+
+[**I. Bài tập trắc nghiệm**]{style="color: #FF0000; font-weight: bold; font-size: 12.5pt;"}
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Câu 1
+Phân số nào sau đây viết được dưới dạng số thập phân hữu hạn?
+
+[**Ⓐ**]{style="color: #0070C0;"} $\frac{7}{6}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $\frac{3}{8}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $\frac{5}{14}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $\frac{1}{9}$
+:::
+
+::: {.callout-tip}
+## Câu 2
+Số thập phân vô hạn tuần hoàn $0.(18)$ được viết dưới dạng phân số tối giản là:
+
+[**Ⓐ**]{style="color: #FF0000;"} $\frac{2}{11}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $\frac{18}{100}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $\frac{9}{50}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $\frac{2}{9}$
+:::
+
+::: {.callout-tip}
+## Câu 3
+Chu kỳ của số thập phân vô hạn tuần hoàn $2.1(35)$ là:
+
+[**Ⓐ**]{style="color: #0070C0;"} $2.1$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $135$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #FF0000;"} $35$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $5$
+:::
+
+::: {.callout-tip}
+## Câu 4
+Làm tròn số $76.425$ đến chữ số thập phân thứ hai, ta được kết quả là:
+
+[**Ⓐ**]{style="color: #0070C0;"} $76.42$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $76.43$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $76.40$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $76.50$
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Câu 5
+Khẳng định nào sau đây là **sai**?
+
+[**Ⓐ**]{style="color: #0070C0;"} Số $\frac{4}{25}$ viết được dưới dạng số thập phân hữu hạn.\
+[**Ⓑ**]{style="color: #0070C0;"} Số $-\frac{7}{15}$ viết được dưới dạng số thập phân vô hạn tuần hoàn.\
+[**Ⓒ**]{style="color: #FF0000;"} Mọi số thập phân vô hạn đều là số vô hạn tuần hoàn.\
+[**Ⓓ**]{style="color: #0070C0;"} Số hữu tỉ luôn viết được dưới dạng số thập phân hữu hạn hoặc vô hạn tuần hoàn.
+:::
+
+::: {.callout-tip}
+## Câu 6
+Giá trị của biểu thức $A = 0.(3) + 0.(6)$ là:
+
+[**Ⓐ**]{style="color: #FF0000;"} $1$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $0.(9)$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $0.9$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $\frac{10}{9}$
+:::
+
+[**II. Bài tập tự luận**]{style="color: #FF0000; font-weight: bold; font-size: 12.5pt;"}
+
+::: {.callout-tip}
+## Bài 1
+**Viết các phân số sau dưới dạng số thập phân hữu hạn hoặc vô hạn tuần hoàn:**\
+a) $\frac{13}{50}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $-\frac{7}{12}$\
+\
+c) $\frac{19}{40}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $\frac{5}{11}$
+:::
+
+::: {.callout-tip}
+## Bài 2
+**Tính giá trị các biểu thức sau bằng cách đưa về phân số tối giản:**\
+a) $M = 0.(3) + \frac{2}{3} - 0.25$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $N = 0.(12) \cdot 33 + 0.(6)$
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Bài 3
+Một mảnh vườn hình chữ nhật có chiều dài $15.4\text{ m}$ và chiều rộng $6.85\text{ m}$.\
+a) Tính chu vi và diện tích mảnh vườn.\
+b) Làm tròn kết quả diện tích đến hàng đơn vị.
+:::
+
+![](media/image125.png){width="0.55in"} **PHIẾU HỌC TẬP SỐ 4 TỔNG ÔN**
+
+{{< pagebreak >}}
+
+::: {custom-style="Title"}
+**HƯỚNG DẪN ĐÁP SỐ**
+:::
+
+[**I. TRẮC NGHIỆM**]{style="color: #FF0000; font-weight: bold; font-size: 13pt;"}
+
+| 1 | 2 | 3 | 4 | 5 | 6 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| B | A | C | B | C | A |
+
+[**II. TỰ LUẬN**]{style="color: #FF0000; font-weight: bold; font-size: 13pt;"}
+
+**Bài 1: Viết dưới dạng số thập phân**
+
+a) $\frac{13}{50} = 0.26$ (Số thập phân hữu hạn) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $-\frac{7}{12} = -0.58(3)$ (Số thập phân vô hạn tuần hoàn)
+
+c) $\frac{19}{40} = 0.475$ (Số thập phân hữu hạn) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $\frac{5}{11} = 0.(45)$ (Số thập phân vô hạn tuần hoàn)
+
+**Bài 2: Tính giá trị biểu thức**
+
+a) $M = \frac{1}{3} + \frac{2}{3} - \frac{1}{4} = 1 - \frac{1}{4} = \frac{3}{4}$
+
+b) $N = \frac{4}{33} \cdot 33 + \frac{2}{3} = 4 + \frac{2}{3} = \frac{14}{3}$
+
+**Bài 3: Bài toán thực tế**
+
+a) Chu vi: $P = (15.4 + 6.85) \times 2 = 44.5\text{ m}$; Diện tích: $S = 15.4 \times 6.85 = 105.49\text{ m}^2$
+
+b) Làm tròn đến hàng đơn vị: $S \approx 105\text{ m}^2$

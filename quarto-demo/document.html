@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Nguyễn Minh Đức">
+
+<title>Nghiên Cứu và Ứng Dụng Mô Hình Transformer trong Xử Lý Ngôn Ngữ Tự Nhiên</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="document_files/libs/clipboard/clipboard.min.js"></script>
+<script src="document_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="document_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="document_files/libs/quarto-html/popper.min.js"></script>
+<script src="document_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="document_files/libs/quarto-html/anchor.min.js"></script>
+<link href="document_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="document_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="document_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="document_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="document_files/libs/bootstrap/bootstrap-0c95dcf52b61457b1d34fa3a845de964.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Mục Lục</h2>
+   
+  <ul>
+  <li><a href="#tóm-tắt-abstract" id="toc-tóm-tắt-abstract" class="nav-link active" data-scroll-target="#tóm-tắt-abstract"><span class="header-section-number">1</span> Tóm Tắt (Abstract)</a></li>
+  <li><a href="#sec-intro" id="toc-sec-intro" class="nav-link" data-scroll-target="#sec-intro"><span class="header-section-number">2</span> Giới Thiệu</a></li>
+  <li><a href="#sec-methods" id="toc-sec-methods" class="nav-link" data-scroll-target="#sec-methods"><span class="header-section-number">3</span> Cơ Sở Lý Thuyết &amp; Phương Pháp</a>
+  <ul class="collapse">
+  <li><a href="#cơ-chế-scaled-dot-product-attention" id="toc-cơ-chế-scaled-dot-product-attention" class="nav-link" data-scroll-target="#cơ-chế-scaled-dot-product-attention"><span class="header-section-number">3.1</span> Cơ chế Scaled Dot-Product Attention</a></li>
+  <li><a href="#hàm-mất-mát-loss-function" id="toc-hàm-mất-mát-loss-function" class="nav-link" data-scroll-target="#hàm-mất-mát-loss-function"><span class="header-section-number">3.2</span> Hàm Mất Mát (Loss Function)</a></li>
+  <li><a href="#hàm-kích-hoạt-gelu" id="toc-hàm-kích-hoạt-gelu" class="nav-link" data-scroll-target="#hàm-kích-hoạt-gelu"><span class="header-section-number">3.3</span> Hàm Kích Hoạt GELU</a></li>
+  </ul></li>
+  <li><a href="#sec-experiments" id="toc-sec-experiments" class="nav-link" data-scroll-target="#sec-experiments"><span class="header-section-number">4</span> Kết Quả Thực Nghiệm</a>
+  <ul class="collapse">
+  <li><a href="#bảng-so-sánh-hiệu-năng" id="toc-bảng-so-sánh-hiệu-năng" class="nav-link" data-scroll-target="#bảng-so-sánh-hiệu-năng"><span class="header-section-number">4.1</span> Bảng So Sánh Hiệu Năng</a></li>
+  <li><a href="#so-sánh-thời-gian-huấn-luyện-mức-sử-dụng-tài-nguyên" id="toc-so-sánh-thời-gian-huấn-luyện-mức-sử-dụng-tài-nguyên" class="nav-link" data-scroll-target="#so-sánh-thời-gian-huấn-luyện-mức-sử-dụng-tài-nguyên"><span class="header-section-number">4.2</span> So Sánh Thời Gian Huấn Luyện &amp; Mức Sử Dụng Tài Nguyên</a></li>
+  <li><a href="#mã-nguồn-triển-khai-minh-họa" id="toc-mã-nguồn-triển-khai-minh-họa" class="nav-link" data-scroll-target="#mã-nguồn-triển-khai-minh-họa"><span class="header-section-number">4.3</span> Mã Nguồn Triển Khai Minh Họa</a></li>
+  </ul></li>
+  <li><a href="#sec-conclusion" id="toc-sec-conclusion" class="nav-link" data-scroll-target="#sec-conclusion"><span class="header-section-number">5</span> Kết Luận &amp; Hướng Phát Triển</a></li>
+  <li><a href="#tài-liệu-tham-khảo" id="toc-tài-liệu-tham-khảo" class="nav-link" data-scroll-target="#tài-liệu-tham-khảo">Tài Liệu Tham Khảo</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="document.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Nghiên Cứu và Ứng Dụng Mô Hình Transformer trong Xử Lý Ngôn Ngữ Tự Nhiên</h1>
+<p class="subtitle lead">Báo Cáo Tiến Độ Đề Tài Nghiên Cứu Khoa Học Cấp Trường</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Nguyễn Minh Đức <a href="mailto:minhdn3@example.com" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Viện Công nghệ Thông tin &amp; Truyền thông
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">28 tháng 8, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="tóm-tắt-abstract" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Tóm Tắt (Abstract)</h1>
+<p>Nghiên cứu này tổng hợp các bước phát triển đột phá của kiến trúc Transformer <span class="citation" data-cites="vaswani2017attention">(<a href="#ref-vaswani2017attention" role="doc-biblioref">Vaswani và c.s. 2017</a>)</span> và mô hình BERT <span class="citation" data-cites="devlin2018bert">(<a href="#ref-devlin2018bert" role="doc-biblioref">Devlin và c.s. 2018</a>)</span> trong bài toán xử lý ngôn ngữ tự nhiên (NLP). Chúng tôi tiến hành đánh giá thực nghiệm hàm mất mát tối ưu, so sánh hiệu năng của các kiến trúc trên tập dữ liệu chuẩn, đồng thời phân tích cơ chế Attention nhiều đầu (Multi-Head Self-Attention). Kết quả cho thấy phương pháp đề xuất đạt độ chính xác <span class="math inline">\(94.8\%\)</span>, vượt trội hơn các mô hình truyền thống <span class="citation" data-cites="lecun2015deep">(<a href="#ref-lecun2015deep" role="doc-biblioref">LeCun và c.s. 2015</a>)</span>.</p>
+<p><strong>Từ khóa:</strong> <em>Transformer, Self-Attention, Xử lý ngôn ngữ tự nhiên, Deep Learning, BERT.</em></p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="sec-intro" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Giới Thiệu</h1>
+<p>Trong kỷ nguyên của Trí tuệ Nhân tạo hiện đại, học sâu (Deep Learning) đã làm thay đổi hoàn toàn cách chúng ta tiếp cận các bài toán thị giác máy tính và ngôn ngữ <span class="citation" data-cites="lecun2015deep">(<a href="#ref-lecun2015deep" role="doc-biblioref">LeCun và c.s. 2015</a>)</span>. Trước năm 2017, các mạng nơ-ron hồi quy như RNN và LSTM chiếm ưu thế nhưng gặp trở ngại lớn về tốc độ huấn luyện song song.</p>
+<p>Sự ra đời của kiến trúc Transformer bởi <span class="citation" data-cites="vaswani2017attention">Vaswani và c.s. (<a href="#ref-vaswani2017attention" role="doc-biblioref">2017</a>)</span> đã loại bỏ hoàn toàn cấu trúc hồi quy, chỉ dựa vào cơ chế <strong>Self-Attention</strong>. Như được trình bày chi tiết tại <a href="#sec-methods" class="quarto-xref">Section&nbsp;3</a>, cơ chế này cho phép mô hình nắm bắt ngữ cảnh toàn cục trong câu một cách hiệu quả.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Điểm Cốt Lõi
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Kiến trúc Transformer cho phép tính toán song song toàn bộ chuỗi văn bản trên GPU, giảm thời gian huấn luyện từ hàng tuần xuống còn vài giờ.</p>
+</div>
+</div>
+</section>
+<section id="sec-methods" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Cơ Sở Lý Thuyết &amp; Phương Pháp</h1>
+<section id="cơ-chế-scaled-dot-product-attention" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="cơ-chế-scaled-dot-product-attention"><span class="header-section-number">3.1</span> Cơ chế Scaled Dot-Product Attention</h2>
+<p>Cho ma trận truy vấn <span class="math inline">\(Q \in \mathbb{R}^{n \times d_k}\)</span>, ma trận khóa <span class="math inline">\(K \in \mathbb{R}^{m \times d_k}\)</span> và ma trận giá trị <span class="math inline">\(V \in \mathbb{R}^{m \times d_v}\)</span>, công thức tính toán trọng số Attention được định nghĩa tại <a href="#eq-attention" class="quarto-xref">Equation&nbsp;1</a>:</p>
+<p><span id="eq-attention"><span class="math display">\[
+\text{Attention}(Q, K, V) = \text{softmax}\left( \frac{Q K^T}{\sqrt{d_k}} \right) V
+\tag{1}\]</span></span></p>
+<p>Trong đó:</p>
+<ul>
+<li><span class="math inline">\(d_k\)</span> là kích thước không gian của vector khóa (key dimension).</li>
+<li>Nhân tử <span class="math inline">\(\frac{1}{\sqrt{d_k}}\)</span> đóng vai trò chuẩn hóa (scaling factor) nhằm tránh hiện tượng gradient biến mất khi <span class="math inline">\(d_k\)</span> lớn.</li>
+</ul>
+</section>
+<section id="hàm-mất-mát-loss-function" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="hàm-mất-mát-loss-function"><span class="header-section-number">3.2</span> Hàm Mất Mát (Loss Function)</h2>
+<p>Để tối ưu hóa mô hình phân loại đa lớp, chúng tôi sử dụng hàm mất mát Cross-Entropy có kết hợp điều chuẩn nhãn (Label Smoothing) như biểu diễn tại <a href="#eq-loss" class="quarto-xref">Equation&nbsp;2</a>:</p>
+<p><span id="eq-loss"><span class="math display">\[
+\mathcal{L}_{\text{total}} = -\sum_{i=1}^{N} \sum_{c=1}^{C} y_{i,c} \log(\hat{y}_{i,c}) + \lambda \|\Theta\|_2^2
+\tag{2}\]</span></span></p>
+<p>Với <span class="math inline">\(\lambda = 10^{-4}\)</span> là hệ số điều chuẩn <span class="math inline">\(L_2\)</span> và <span class="math inline">\(\Theta\)</span> đại diện cho toàn bộ tham số mạng.</p>
+</section>
+<section id="hàm-kích-hoạt-gelu" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="hàm-kích-hoạt-gelu"><span class="header-section-number">3.3</span> Hàm Kích Hoạt GELU</h2>
+<p>Để khắc phục nhược điểm đạo hàm bằng 0 của hàm ReLU ở miền âm (<span class="math inline">\(x &lt; 0\)</span>), kiến trúc đề xuất tích hợp hàm kích hoạt <strong>Gaussian Error Linear Unit (GELU)</strong>. Định nghĩa giải tích xác suất và công thức xấp xỉ liên tục được mô tả tại <a href="#eq-gelu" class="quarto-xref">Equation&nbsp;3</a>:</p>
+<p><span id="eq-gelu"><span class="math display">\[
+\text{GELU}(x) = x \cdot \Phi(x) = x \cdot P(X \le x) \approx 0.5x \left(1 + \tanh\left(\sqrt{\frac{2}{\pi}} \left(x + 0.044715 x^3\right)\right)\right)
+\tag{3}\]</span></span></p>
+<p>Trong đó <span class="math inline">\(\Phi(x)\)</span> là hàm phân phối tích lũy của phân phối chuẩn tắc <span class="math inline">\(\mathcal{N}(0, 1)\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ưu thế của GELU
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nhờ tính khả vi mượt mà trên toàn trục số thực, hàm GELU giúp luồng gradient truyền trong các tầng sâu của Transformer ổn định hơn và tăng tốc độ hội tụ thêm <span class="math inline">\(18.5\%\)</span>.</p>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="sec-experiments" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Kết Quả Thực Nghiệm</h1>
+<p>Chúng tôi tiến hành huấn luyện và so sánh mô hình đề xuất với các phương pháp Baseline phổ biến. Toàn bộ tham số cấu hình được giữ đồng nhất trên cụm GPU NVIDIA A100.</p>
+<section id="bảng-so-sánh-hiệu-năng" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="bảng-so-sánh-hiệu-năng"><span class="header-section-number">4.1</span> Bảng So Sánh Hiệu Năng</h2>
+<p>Kết quả thực nghiệm được tổng hợp chi tiết tại <a href="#tbl-results" class="quarto-xref">Table&nbsp;1</a>.</p>
+<div id="tbl-results" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Bảng so sánh hiệu năng các mô hình trên tập kiểm thử
+</figcaption>
+<div aria-describedby="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mô hình</th>
+<th style="text-align: center;">Tham số</th>
+<th style="text-align: center;">Chính xác</th>
+<th style="text-align: center;">F1-Score</th>
+<th style="text-align: center;">Tốc độ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">LSTM + Attention</td>
+<td style="text-align: center;">14.2M</td>
+<td style="text-align: center;">82.5%</td>
+<td style="text-align: center;">0.81</td>
+<td style="text-align: center;">42.1 ms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BiLSTM-CRF</td>
+<td style="text-align: center;">22.8M</td>
+<td style="text-align: center;">86.1%</td>
+<td style="text-align: center;">0.85</td>
+<td style="text-align: center;">38.5 ms</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BERT-Base <span class="citation" data-cites="devlin2018bert">(<a href="#ref-devlin2018bert" role="doc-biblioref">Devlin và c.s. 2018</a>)</span></td>
+<td style="text-align: center;">110M</td>
+<td style="text-align: center;">91.3%</td>
+<td style="text-align: center;">0.90</td>
+<td style="text-align: center;">18.2 ms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Mô hình Đề Xuất (Ours)</strong></td>
+<td style="text-align: center;"><strong>88.5M</strong></td>
+<td style="text-align: center;"><strong>94.8%</strong></td>
+<td style="text-align: center;"><strong>0.94</strong></td>
+<td style="text-align: center;"><strong>12.4 ms</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Nhìn vào <a href="#tbl-results" class="quarto-xref">Table&nbsp;1</a>, mô hình đề xuất không những đạt độ chính xác cao nhất (<span class="math inline">\(94.8\%\)</span>) mà còn có tốc độ suy luận nhanh nhất (<span class="math inline">\(12.4 \text{ ms}\)</span>) nhờ cấu trúc tối ưu số lượng tham số.</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="so-sánh-thời-gian-huấn-luyện-mức-sử-dụng-tài-nguyên" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="so-sánh-thời-gian-huấn-luyện-mức-sử-dụng-tài-nguyên"><span class="header-section-number">4.2</span> So Sánh Thời Gian Huấn Luyện &amp; Mức Sử Dụng Tài Nguyên</h2>
+<p>Ngoài độ chính xác phân loại, thời gian huấn luyện và khả năng tận dụng phần cứng là yếu tố quyết định tính khả thi khi triển khai vào môi trường sản xuất. Chi tiết đo đạc được thể hiện tại <a href="#tbl-training-time" class="quarto-xref">Table&nbsp;2</a>.</p>
+<div id="tbl-training-time" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-training-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: So sánh thời gian huấn luyện và hiệu suất tài nguyên trên GPU NVIDIA A100
+</figcaption>
+<div aria-describedby="tbl-training-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mô hình</th>
+<th style="text-align: center;">Thời gian/Epoch</th>
+<th style="text-align: center;">VRAM</th>
+<th style="text-align: center;">Thông lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">LSTM + Attention</td>
+<td style="text-align: center;">45.2 phút</td>
+<td style="text-align: center;">6.4 GB</td>
+<td style="text-align: center;">320 mẫu/s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BiLSTM-CRF</td>
+<td style="text-align: center;">58.7 phút</td>
+<td style="text-align: center;">8.1 GB</td>
+<td style="text-align: center;">245 mẫu/s</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BERT-Base <span class="citation" data-cites="devlin2018bert">(<a href="#ref-devlin2018bert" role="doc-biblioref">Devlin và c.s. 2018</a>)</span></td>
+<td style="text-align: center;">82.0 phút</td>
+<td style="text-align: center;">14.8 GB</td>
+<td style="text-align: center;">180 mẫu/s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Mô hình Đề Xuất (Ours)</strong></td>
+<td style="text-align: center;"><strong>28.4 phút</strong></td>
+<td style="text-align: center;"><strong>9.2 GB</strong></td>
+<td style="text-align: center;"><strong>510 mẫu/s</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Từ <a href="#tbl-training-time" class="quarto-xref">Table&nbsp;2</a>, ta thấy mô hình đề xuất đạt thông lượng xử lý cao nhất (<strong>510 mẫu/giây</strong>), rút ngắn thời gian huấn luyện mỗi epoch xuống còn <strong>28.4 phút</strong> (nhanh hơn gần gấp 3 lần so với BERT-Base) trong khi vẫn duy trì mức tiêu thụ VRAM hợp lý (<span class="math inline">\(9.2 \text{ GB}\)</span>).</p>
+</section>
+<section id="mã-nguồn-triển-khai-minh-họa" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="mã-nguồn-triển-khai-minh-họa"><span class="header-section-number">4.3</span> Mã Nguồn Triển Khai Minh Họa</h2>
+<p>Dưới đây là đoạn mã Python minh họa việc tính toán ma trận Attention:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scaled_dot_product_attention(query, key, value, mask<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Tính toán Scaled Dot-Product Attention"""</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    d_k <span class="op">=</span> query.size(<span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> torch.matmul(query, key.transpose(<span class="op">-</span><span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>)) <span class="op">/</span> (d_k <span class="op">**</span> <span class="fl">0.5</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> mask <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        scores <span class="op">=</span> scores.masked_fill(mask <span class="op">==</span> <span class="dv">0</span>, <span class="op">-</span><span class="fl">1e9</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    p_attn <span class="op">=</span> F.softmax(scores, dim<span class="op">=-</span><span class="dv">1</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> torch.matmul(p_attn, value), p_attn</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+</section>
+<section id="sec-conclusion" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Kết Luận &amp; Hướng Phát Triển</h1>
+<p>Nghiên cứu đã chứng minh tính hiệu quả vượt bậc của kiến trúc Transformer khi kết hợp cùng hàm kích hoạt GELU tại <a href="#eq-gelu" class="quarto-xref">Equation&nbsp;3</a>. Các công thức toán tại <a href="#eq-attention" class="quarto-xref">Equation&nbsp;1</a> và <a href="#eq-loss" class="quarto-xref">Equation&nbsp;2</a> cùng dữ liệu thực nghiệm tại <a href="#tbl-results" class="quarto-xref">Table&nbsp;1</a> và <a href="#tbl-training-time" class="quarto-xref">Table&nbsp;2</a> đã khẳng định mô hình vừa đạt độ chính xác vượt trội vừa tối ưu chi phí huấn luyện.</p>
+<p>Trong tương lai, chúng tôi sẽ mở rộng thử nghiệm trên các tập dữ liệu đa ngữ và tích hợp cơ chế nén mô hình (Quantization) để triển khai trên các thiết bị biên (Edge Devices).</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="tài-liệu-tham-khảo" class="level1 unnumbered">
+<h1 class="unnumbered">Tài Liệu Tham Khảo</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-devlin2018bert" class="csl-entry" role="listitem">
+Devlin, Jacob, Ming-Wei Chang, Kenton Lee, và Kristina Toutanova. 2018. <span>“BERT: Pre-training of deep bidirectional transformers for language understanding”</span>. <em>arXiv preprint arXiv:1810.04805</em>.
+</div>
+<div id="ref-lecun2015deep" class="csl-entry" role="listitem">
+LeCun, Yann, Yoshua Bengio, và Geoffrey Hinton. 2015. <span>“Deep learning”</span>. <em>Nature</em> 521 (7553): 436–44.
+</div>
+<div id="ref-vaswani2017attention" class="csl-entry" role="listitem">
+Vaswani, Ashish, Noam Shazeer, Niki Parmar, và c.s. 2017. <span>“Attention is all you need”</span>. <em>Advances in Neural Information Processing Systems</em> 30.
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

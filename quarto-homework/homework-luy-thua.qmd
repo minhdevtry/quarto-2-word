@@ -1,0 +1,552 @@
+---
+format:
+  docx:
+    reference-doc: homework_template.docx
+    number-sections: false
+---
+
+::: {custom-style="Normal"}
+![](media/image1.jpeg){width="1.20in" fig-align="right"}
+:::
+
+::: {custom-style="Title"}
+**LŨY THỪA VỚI SỐ MŨ TỰ NHIÊN CỦA MỘT SỐ HỮU TỈ**
+:::
+
+![](media/image3.png){width="1.85in"}
+
+[**1. Định nghĩa lũy thừa**]{style="color: #FF0000; font-weight: bold; font-size: 11.5pt;"}
+
+::: {.callout-note icon=false}
+![](media/image8.png){width="0.35in"} &nbsp; Lũy thừa bậc $n$ của một số hữu tỉ $x$, kí hiệu $x^n$, là tích của $n$ thừa số $x$ ($n$ là số tự nhiên lớn hơn $1$):\
+\
+[**➤**]{style="color: #FF0000;"} $x^n = x \cdot x \cdot \dots \cdot x$ &nbsp; ($n$ thừa số $x$, với $x \in \mathbb{Q}, n \in \mathbb{N}, n > 1$)\
+\
+[**➤**]{style="color: #FF0000;"} Quy ước: $x^1 = x; \quad x^0 = 1 \quad (x \ne 0)$\
+\
+[**➤**]{style="color: #FF0000;"} Khi viết số hữu tỉ dưới dạng phân số $\frac{a}{b} \; (a, b \in \mathbb{Z}, b \ne 0)$, ta có: $\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n}$
+:::
+
+[**2. Các quy tắc tính toán**]{style="color: #FF0000; font-weight: bold; font-size: 11.5pt;"}
+
+::: {.callout-note icon=false}
+![](media/image14.png){width="0.35in"} &nbsp; Với $x, y \in \mathbb{Q}$ và $m, n \in \mathbb{N}$:\
+\
+[**➤**]{style="color: #FF0000;"} Nhân hai lũy thừa cùng cơ số: &nbsp;&nbsp;&nbsp;&nbsp; $x^m \cdot x^n = x^{m+n}$\
+[**➤**]{style="color: #FF0000;"} Chia hai lũy thừa cùng cơ số: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; $x^m : x^n = x^{m-n} \quad (x \ne 0, m \ge n)$\
+[**➤**]{style="color: #FF0000;"} Lũy thừa của lũy thừa: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; $(x^m)^n = x^{m \cdot n}$\
+[**➤**]{style="color: #FF0000;"} Lũy thừa của một tích: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; $(x \cdot y)^n = x^n \cdot y^n$\
+[**➤**]{style="color: #FF0000;"} Lũy thừa của một thương: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; $\left(\frac{x}{y}\right)^n = \frac{x^n}{y^n} \quad (y \ne 0)$
+:::
+
+![](media/image15.png){width="0.25in"} &nbsp; [*Chú ý:]{style="color: #FF6600; font-weight: bold;"}
+
+[**➤**]{style="color: #FF0000;"} Lũy thừa bậc chẵn của số âm là số dương: $(-x)^{2k} = x^{2k}$; Lũy thừa bậc lẻ của số âm là số âm: $(-x)^{2k+1} = -x^{2k+1}$\
+\
+[**➤**]{style="color: #FF0000;"} Lỗi [sai]{style="color: #FF0000; font-weight: bold;"} thường gặp: Phân biệt $(-x)^n \ne -x^n$ (khi $n$ chẵn) và $(x + y)^n \ne x^n + y^n$
+
+![](media/image22.png){width="1.85in"} ![](media/image23.png){width="0.38in"}
+
+[**I. Bài tập trắc nghiệm**]{style="color: #FF0000; font-weight: bold; font-size: 12.5pt;"}
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Câu 1
+Giá trị của biểu thức $\left(-\frac{3}{4}\right)^2$ bằng:
+
+[**Ⓐ**]{style="color: #0070C0;"} $-\frac{9}{16}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $\frac{9}{16}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $-\frac{6}{8}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $\frac{6}{8}$
+:::
+
+::: {.callout-tip}
+## Câu 2
+Giá trị của biểu thức $(-2026)^0 + \left(\frac{2}{3}\right)^1$ là:
+
+[**Ⓐ**]{style="color: #0070C0;"} $\frac{2}{3}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $0$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #FF0000;"} $\frac{5}{3}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $-\frac{1}{3}$
+:::
+
+::: {.callout-tip}
+## Câu 3
+Viết tích $\left(-\frac{1}{3}\right)^3 \cdot \left(-\frac{1}{3}\right)^2$ dưới dạng một lũy thừa:
+
+[**Ⓐ**]{style="color: #0070C0;"} $\left(-\frac{1}{3}\right)^6$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $\left(-\frac{1}{3}\right)^5$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $\left(\frac{1}{9}\right)^5$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $\left(-\frac{1}{3}\right)^1$
+:::
+
+::: {.callout-tip}
+## Câu 4
+Kết quả của phép chia $\left(\frac{4}{5}\right)^7 : \left(\frac{4}{5}\right)^4$ bằng:
+
+[**Ⓐ**]{style="color: #FF0000;"} $\frac{64}{125}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $\frac{16}{25}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $\frac{12}{15}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $\left(\frac{4}{5}\right)^{11}$
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Câu 5
+Giá trị của lũy thừa của lũy thừa $\left[\left(-\frac{1}{2}\right)^3\right]^2$ là:
+
+[**Ⓐ**]{style="color: #0070C0;"} $-\frac{1}{64}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $-\frac{1}{32}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #FF0000;"} $\frac{1}{64}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $\frac{1}{32}$
+:::
+
+::: {.callout-tip}
+## Câu 6
+Tính giá trị của biểu thức $(0.25)^4 \cdot 4^4$:
+
+[**Ⓐ**]{style="color: #FF0000;"} $1$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $4$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $0.25$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $16$
+:::
+
+::: {.callout-tip}
+## Câu 7
+Kết quả của phép tính $\frac{15^3}{5^3}$ là:
+
+[**Ⓐ**]{style="color: #0070C0;"} $3$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $9$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #FF0000;"} $27$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $81$
+:::
+
+::: {.callout-tip}
+## Câu 8
+Trong các khẳng định sau, khẳng định nào **SAI**?
+
+[**Ⓐ**]{style="color: #0070C0;"} $(-a)^6 = a^6$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $(-a)^5 = -a^5$\
+[**Ⓒ**]{style="color: #FF0000;"} $(-a)^4 = -a^4$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $(a \cdot b)^3 = a^3 \cdot b^3$
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Câu 9
+Tìm số tự nhiên $n$ thỏa mãn $\left(\frac{2}{5}\right)^n = \frac{8}{125}$:
+
+[**Ⓐ**]{style="color: #0070C0;"} $n = 2$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $n = 3$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $n = 4$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $n = 5$
+:::
+
+::: {.callout-tip}
+## Câu 10
+Có bao nhiêu giá trị của $x$ thỏa mãn $\left(x - \frac{1}{3}\right)^2 = \frac{4}{9}$?
+
+[**Ⓐ**]{style="color: #0070C0;"} $0$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $1$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #FF0000;"} $2$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} Vô số
+:::
+
+::: {.callout-tip}
+## Câu 11
+Rút gọn biểu thức $M = \frac{4^5 \cdot 9^4}{8^3 \cdot 27^3}$ ta được:
+
+[**Ⓐ**]{style="color: #0070C0;"} $\frac{4}{3}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $\frac{2}{3}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $\frac{1}{3}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $\frac{3}{2}$
+:::
+
+::: {.callout-tip}
+## Câu 12
+Tìm số tự nhiên $x$ biết $3^{x+2} - 3^x = 216$:
+
+[**Ⓐ**]{style="color: #0070C0;"} $x = 2$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $x = 3$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $x = 4$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $x = 5$
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Câu 13
+So sánh hai số $A = 2^{300}$ và $B = 3^{200}$:
+
+[**Ⓐ**]{style="color: #0070C0;"} $A > B$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $A = B$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #FF0000;"} $A < B$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $A = B + 1$
+:::
+
+::: {.callout-tip}
+## Câu 14
+So sánh hai số $C = 5^{300}$ và $D = 3^{500}$:
+
+[**Ⓐ**]{style="color: #0070C0;"} $C > D$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $C < D$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $C = D$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} Không so sánh được
+:::
+
+::: {.callout-tip}
+## Câu 15
+Một lượng vi khuẩn ban đầu có $2$ tế bào. Trong điều kiện thích hợp, cứ sau mỗi giờ mỗi tế bào lại tự nhân đôi một lần ($1$ thành $2$). Hỏi sau $5$ giờ sẽ có tất cả bao nhiêu tế bào vi khuẩn?
+
+[**Ⓐ**]{style="color: #0070C0;"} $32$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $64$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $128$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $10$
+:::
+
+::: {.callout-tip}
+## Câu 16
+Tổng tất cả các giá trị của $x$ thỏa mãn phương trình $(2x - 1)^4 = (2x - 1)^6$ là:
+
+[**Ⓐ**]{style="color: #0070C0;"} $1$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $\frac{1}{2}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #FF0000;"} $\frac{3}{2}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $2$
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Câu 17
+Giá trị của biểu thức rút gọn $P = \frac{2^{12} \cdot 3^5 - 4^6 \cdot 9^2}{(2^2 \cdot 3)^6 + 8^4 \cdot 3^5}$ bằng:
+
+[**Ⓐ**]{style="color: #FF0000;"} $\frac{1}{6}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $\frac{1}{3}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $\frac{2}{3}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $1$
+:::
+
+::: {.callout-tip}
+## Câu 18
+Chữ số tận cùng của lũy thừa $2^{2024}$ là:
+
+[**Ⓐ**]{style="color: #0070C0;"} $2$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $4$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #FF0000;"} $6$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $8$
+:::
+
+::: {.callout-tip}
+## Câu 19
+Số tự nhiên $n$ nhỏ nhất thỏa mãn bất đẳng thức $2^n > 1000$ là:
+
+[**Ⓐ**]{style="color: #0070C0;"} $n = 9$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $n = 10$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $n = 11$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $n = 12$
+:::
+
+::: {.callout-tip}
+## Câu 20
+Khối lượng của một hạt proton xấp xỉ $1.67 \cdot 10^{-27}\text{ kg}$, khối lượng của một hạt electron xấp xỉ $9.11 \cdot 10^{-31}\text{ kg}$. Tỉ số khối lượng của hạt proton so với hạt electron xấp xỉ bằng:
+
+[**Ⓐ**]{style="color: #0070C0;"} $1.83 \cdot 10^2$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $1.83 \cdot 10^3$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $1.83 \cdot 10^4$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $5.45 \cdot 10^{-4}$
+:::
+
+{{< pagebreak >}}
+
+[**II. Bài tập tự luận**]{style="color: #FF0000; font-weight: bold; font-size: 13.5pt;"}
+
+[* Phần cơ bản:]{style="color: #008000; font-weight: bold; font-size: 12.5pt;"}
+
+::: {.callout-tip}
+## Bài 1
+**Tính và rút gọn về phân số tối giản:**\
+a) $(-0.5)^2$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $\left(-\frac{2}{3}\right)^3$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; c) $\left(1\frac{1}{2}\right)^3$\
+\
+d) $\left(-\frac{3}{5}\right)^0 + \left(-\frac{1}{2}\right)^4 \cdot 16$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; e) $\left(\frac{2}{3}\right)^5 : \left(\frac{2}{3}\right)^3$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f) $\left[\left(-\frac{1}{3}\right)^2\right]^2$
+:::
+
+::: {.callout-tip}
+## Bài 2
+**Tính hợp lý (Tính nhanh):**\
+a) $\frac{10^8 \cdot 2^4}{20^4}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $\left(\frac{3}{7}\right)^4 \cdot \left(\frac{7}{3}\right)^4 - (-1)^{2026}$\
+\
+c) $\frac{2^7 \cdot 9^3}{6^5 \cdot 8^2}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $\frac{45^{10} \cdot 5^{20}}{75^{15}}$\
+\
+e) $\frac{(0.6)^5}{(0.2)^6}$
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Bài 3
+**Tìm số hữu tỉ $x$ (Dạng cơ bản):**\
+a) $\left(x + \frac{1}{2}\right)^2 = \frac{9}{16}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $(2x - 3)^3 = -64$\
+\
+c) $\left(\frac{3}{5}\right)^x = \frac{81}{625}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $\left(-\frac{1}{2}\right)^{2x-1} = -\frac{1}{32}$
+:::
+
+::: {.callout-tip}
+## Bài 4
+**Tìm số hữu tỉ $x$ (Dạng tổng lũy thừa & số mũ biến thiên):**\
+a) $5^{x+2} + 5^x = 650$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $2^{x+3} - 2^x = 224$\
+\
+c) $(x - 1)^{x+2} = (x - 1)^{x+4}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $(2x + 1)^2 = 9(x - 1)^2$
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Bài 5
+**So sánh các lũy thừa:**\
+a) $2^{24}$ và $3^{16}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $5^{300}$ và $3^{450}$\
+\
+c) $99^{20}$ và $9999^{10}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $2^{91}$ và $5^{35}$
+:::
+
+::: {.callout-tip}
+## Bài 6
+**Viết các biểu thức sau dưới dạng một lũy thừa:**\
+a) $25^4 \cdot 2^8$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $8^2 \cdot 32^4$\
+\
+c) $(0.125)^3 \cdot 512$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $\frac{27^3 \cdot 9^4}{81^3}$
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Bài 7
+**Tính giá trị biểu thức phân số lũy thừa:**\
+a) $A = \frac{4^6 \cdot 9^5 + 6^9 \cdot 120}{8^4 \cdot 3^{12} - 6^{11}}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $B = \frac{5^4 \cdot 20^4}{25^5 \cdot 4^5}$
+:::
+
+::: {.callout-tip}
+## Bài 8
+Khối lượng của Trái Đất ước tính khoảng $6 \cdot 10^{24}\text{ kg}$, khối lượng của Sao Kim ước tính khoảng $4.86 \cdot 10^{24}\text{ kg}$. Hỏi khối lượng của Sao Kim bằng bao nhiêu phần khối lượng của Trái Đất (viết kết quả dưới dạng số thập phân và phân số tối giản)?
+:::
+
+::: {.callout-tip}
+## Bài 9
+Một chiếc thùng chứa nước hình lập phương có độ dài cạnh là $0.4\text{ m}$. Hỏi thùng nước đó chứa được tối đa bao nhiêu lít nước? (Biết $1\text{ dm}^3 = 1\text{ lít}$).
+:::
+
+::: {.callout-tip}
+## Bài 10
+Bác An gửi tiết kiệm ngân hàng số tiền $100$ triệu đồng theo hình thức lãi kép với lãi suất $6\%/\text{năm}$. Sau $n$ năm, số tiền cả gốc lẫn lãi bác An nhận được tính theo công thức $T = 100 \cdot (1 + 0.06)^n$ (triệu đồng). Tính số tiền bác An nhận được sau $2$ năm.
+:::
+
+{{< pagebreak >}}
+
+[* Phần nâng cao:]{style="color: #008000; font-weight: bold; font-size: 12.5pt;"}
+
+::: {.callout-tip}
+## Bài 11
+**Tính tổng dãy lũy thừa cơ số tự nhiên:**\
+Tính tổng: $S = 1 + 2 + 2^2 + 2^3 + \cdots + 2^{100}$
+:::
+
+::: {.callout-tip}
+## Bài 12
+Cho $A = \frac{1}{3} + \frac{1}{3^2} + \frac{1}{3^3} + \cdots + \frac{1}{3^{100}}$. Chứng minh rằng $A < \frac{1}{2}$.
+:::
+
+::: {.callout-tip}
+## Bài 13
+**Chứng minh chia hết:**\
+a) $A = 5^{2026} + 5^{2025} + 5^{2024}$ chia hết cho $31$.\
+\
+b) $B = 7^6 + 7^5 - 7^4$ chia hết cho $55$.
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Bài 14
+**Tìm GTLN / GTNN với lũy thừa bậc chẵn:**\
+a) Tìm giá trị nhỏ nhất của biểu thức: $M = (2x - 1)^2 + 5$\
+\
+b) Tìm giá trị lớn nhất của biểu thức: $N = 10 - (x + 3)^4$
+:::
+
+::: {.callout-tip}
+## Bài 15
+**Phương trình lũy thừa nhiều ẩn:**\
+a) Tìm số tự nhiên $x$ biết: $2^x + 2^{x+3} = 144$\
+\
+b) Tìm các số hữu tỉ $x, y$ thỏa mãn: $(x - 1)^2 + (y + 2)^4 = 0$
+:::
+
+{{< pagebreak >}}
+
+[**III. Bài tập về nhà:**]{style="color: #FF0000; font-weight: bold; font-size: 13.5pt;"}
+
+::: {custom-style="Normal"}
+![](media/image101.png){width="0.85in" fig-align="right"}
+:::
+
+::: {.callout-tip}
+## Bài 1
+**Tính giá trị:**\
+a) $(-0.2)^3$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $\left(-\frac{3}{2}\right)^4$\
+\
+c) $\left(2\frac{1}{3}\right)^2$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $(-1)^{2026} + (-1)^{2027}$
+:::
+
+::: {.callout-tip}
+## Bài 2
+**Tính hợp lý:**\
+a) $\frac{8^5 \cdot 3^5}{24^4}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $\left(-\frac{2}{7}\right)^3 \cdot \left(\frac{7}{2}\right)^3$\
+\
+c) $\frac{12^3 \cdot 18^2}{36^3}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $\frac{2^{15} \cdot 9^4}{6^6 \cdot 8^3}$
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Bài 3
+**Tìm $x$:**\
+a) $(x - 2)^3 = -27$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $(2x + 1)^2 = 25$\
+\
+c) $\left(\frac{1}{3}\right)^x = \frac{1}{243}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $3^{x+1} + 3^x = 108$
+:::
+
+::: {.callout-tip}
+## Bài 4
+**Tìm $x$:**\
+a) $(x + 1)^3 = (x + 1)^5$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $2^{x+2} - 2^x = 96$
+:::
+
+::: {.callout-tip}
+## Bài 5
+**So sánh:**\
+a) $3^{200}$ và $2^{300}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $10^{30}$ và $2^{100}$
+:::
+
+::: {.callout-tip}
+## Bài 6
+**Rút gọn biểu thức:**\
+$$P = \frac{4^5 \cdot 9^4 - 2 \cdot 6^9}{2^{10} \cdot 3^8 + 6^8 \cdot 20}$$
+:::
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Bài 7
+Ánh sáng truyền đi trong chân không với vận tốc khoảng $3 \cdot 10^5\text{ km/s}$. Biết khoảng cách từ Mặt Trời đến Trái Đất khoảng $1.5 \cdot 10^8\text{ km}$. Hỏi ánh sáng truyền từ Mặt Trời đến Trái Đất mất thời gian bao lâu (tính theo phút và giây)?
+:::
+
+::: {.callout-tip}
+## Bài 8
+Tính tổng: $M = 1 + 3 + 3^2 + 3^3 + \cdots + 3^{2024}$
+:::
+
+::: {.callout-tip}
+## Bài 9
+Chứng minh rằng biểu thức $B = 8^7 - 2^{18}$ chia hết cho $14$.
+:::
+
+::: {.callout-tip}
+## Bài 10
+Tìm giá trị nhỏ nhất của biểu thức: $Q = (x - 3)^2 + |y - 1| + 2026$
+:::
+
+![](media/image125.png){width="0.55in"} **PHIẾU HỌC TẬP SỐ 3 TỔNG ÔN BÀI 3**
+
+{{< pagebreak >}}
+
+::: {custom-style="Title"}
+**HƯỚNG DẪN ĐÁP SỐ & LỜI GIẢI CHI TIẾT**
+:::
+
+[**I. TRẮC NGHIỆM**]{style="color: #FF0000; font-weight: bold; font-size: 13pt;"}
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| B | C | B | A | C | A | C | C | B | C |
+| 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
+| B | B | C | B | B | C | A | C | B | B |
+
+[**II. TỰ LUẬN - PHẦN CƠ BẢN**]{style="color: #FF0000; font-weight: bold; font-size: 13pt;"}
+
+[**Bài 1: Tính và rút gọn về phân số tối giản**]{style="color: #0000CC; font-weight: bold;"}
+
+a) $(-0.5)^2 = \left(-\frac{1}{2}\right)^2 = \frac{(-1)^2}{2^2} = \frac{1}{4}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $\left(-\frac{2}{3}\right)^3 = \frac{(-2)^3}{3^3} = -\frac{8}{27}$
+
+c) $\left(1\frac{1}{2}\right)^3 = \left(\frac{3}{2}\right)^3 = \frac{3^3}{2^3} = \frac{27}{8}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $\left(-\frac{3}{5}\right)^0 + \left(-\frac{1}{2}\right)^4 \cdot 16 = 1 + \frac{1}{16} \cdot 16 = 2$
+
+e) $\left(\frac{2}{3}\right)^5 : \left(\frac{2}{3}\right)^3 = \left(\frac{2}{3}\right)^{5-3} = \left(\frac{2}{3}\right)^2 = \frac{4}{9}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f) $\left[\left(-\frac{1}{3}\right)^2\right]^2 = \left(-\frac{1}{3}\right)^{2 \cdot 2} = \left(-\frac{1}{3}\right)^4 = \frac{1}{81}$
+
+[**Bài 2: Tính hợp lý**]{style="color: #0000CC; font-weight: bold;"}
+
+a) $\frac{10^8 \cdot 2^4}{20^4} = \frac{10^8 \cdot 2^4}{(10 \cdot 2)^4} = \frac{10^8 \cdot 2^4}{10^4 \cdot 2^4} = 10^{8-4} = 10^4 = 10000$
+
+b) $\left(\frac{3}{7}\right)^4 \cdot \left(\frac{7}{3}\right)^4 - (-1)^{2026} = \left(\frac{3}{7} \cdot \frac{7}{3}\right)^4 - 1 = 1^4 - 1 = 0$
+
+c) $\frac{2^7 \cdot 9^3}{6^5 \cdot 8^2} = \frac{2^7 \cdot (3^2)^3}{(2 \cdot 3)^5 \cdot (2^3)^2} = \frac{2^7 \cdot 3^6}{2^5 \cdot 3^5 \cdot 2^6} = \frac{2^7 \cdot 3^6}{2^{11} \cdot 3^5} = \frac{3}{2^4} = \frac{3}{16}$
+
+d) $\frac{45^{10} \cdot 5^{20}}{75^{15}} = \frac{(3^2 \cdot 5)^{10} \cdot 5^{20}}{(3 \cdot 5^2)^{15}} = \frac{3^{20} \cdot 5^{10} \cdot 5^{20}}{3^{15} \cdot 5^{30}} = \frac{3^{20} \cdot 5^{30}}{3^{15} \cdot 5^{30}} = 3^5 = 243$
+
+e) $\frac{(0.6)^5}{(0.2)^6} = \frac{(3 \cdot 0.2)^5}{(0.2)^6} = \frac{3^5 \cdot (0.2)^5}{(0.2)^6} = \frac{3^5}{0.2} = \frac{243}{0.2} = 1215$
+
+{{< pagebreak >}}
+
+[**Bài 3: Tìm số hữu tỉ $x$**]{style="color: #0000CC; font-weight: bold;"}
+
+a) $\left(x + \frac{1}{2}\right)^2 = \frac{9}{16} \iff \left(x + \frac{1}{2}\right)^2 = \left(\pm \frac{3}{4}\right)^2 \implies \left[\begin{array}{l} x + \frac{1}{2} = \frac{3}{4} \implies x = \frac{1}{4} \\ x + \frac{1}{2} = -\frac{3}{4} \implies x = -\frac{5}{4} \end{array}\right.$
+
+b) $(2x - 3)^3 = -64 \iff (2x - 3)^3 = (-4)^3 \implies 2x - 3 = -4 \implies 2x = -1 \implies x = -\frac{1}{2}$
+
+c) $\left(\frac{3}{5}\right)^x = \frac{81}{625} \iff \left(\frac{3}{5}\right)^x = \left(\frac{3}{5}\right)^4 \implies x = 4$
+
+d) $\left(-\frac{1}{2}\right)^{2x-1} = -\frac{1}{32} \iff \left(-\frac{1}{2}\right)^{2x-1} = \left(-\frac{1}{2}\right)^5 \implies 2x - 1 = 5 \implies 2x = 6 \implies x = 3$
+
+[**Bài 4: Tìm số hữu tỉ $x$**]{style="color: #0000CC; font-weight: bold;"}
+
+a) $5^{x+2} + 5^x = 650 \iff 5^x(5^2 + 1) = 650 \iff 5^x \cdot 26 = 650 \iff 5^x = 25 = 5^2 \implies x = 2$
+
+b) $2^{x+3} - 2^x = 224 \iff 2^x(2^3 - 1) = 224 \iff 2^x \cdot 7 = 224 \iff 2^x = 32 = 2^5 \implies x = 5$
+
+[**Bài 5: So sánh các lũy thừa**]{style="color: #0000CC; font-weight: bold;"}
+
+a) $2^{24} < 3^{16}$ &nbsp;&nbsp;&nbsp; b) $5^{300} < 3^{450}$ &nbsp;&nbsp;&nbsp; c) $99^{20} < 9999^{10}$ &nbsp;&nbsp;&nbsp; d) $2^{91} > 5^{35}$
+
+[**Bài 6: Viết dưới dạng một lũy thừa**]{style="color: #0000CC; font-weight: bold;"}
+
+a) $25^4 \cdot 2^8 = (5^2)^4 \cdot 2^8 = 5^8 \cdot 2^8 = 10^8$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $8^2 \cdot 32^4 = (2^3)^2 \cdot (2^5)^4 = 2^6 \cdot 2^{20} = 2^{26}$
+
+c) $(0.125)^3 \cdot 512 = \left(\frac{1}{8}\right)^3 \cdot 8^3 = 1^3 = 1$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $\frac{27^3 \cdot 9^4}{81^3} = \frac{3^9 \cdot 3^8}{3^{12}} = \frac{3^{17}}{3^{12}} = 3^5$
+
+[**Bài 7: Tính giá trị biểu thức phân số lũy thừa**]{style="color: #0000CC; font-weight: bold;"}
+
+a) $A = \frac{4^6 \cdot 9^5 + 6^9 \cdot 120}{8^4 \cdot 3^{12} - 6^{11}} = \frac{2^{12} \cdot 3^{10}(1 + 5)}{2^{11} \cdot 3^{11}(6 - 1)} = \frac{2^{13} \cdot 3^{11}}{2^{11} \cdot 3^{11} \cdot 5} = \frac{4}{5}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $B = \frac{5^4 \cdot 20^4}{25^5 \cdot 4^5} = \frac{5^8 \cdot 4^4}{5^{10} \cdot 4^5} = \frac{1}{100}$
+
+[**Bài 8:**]{style="color: #0000CC; font-weight: bold;"} $\frac{4.86}{6} = 0.81 = \frac{81}{100}$ (lần) &nbsp;&nbsp;&nbsp; [**Bài 9:**]{style="color: #0000CC; font-weight: bold;"} $64\text{ lít}$ &nbsp;&nbsp;&nbsp; [**Bài 10:**]{style="color: #0000CC; font-weight: bold;"} $112.36\text{ triệu đồng}$
+
+{{< pagebreak >}}
+
+[**II. TỰ LUẬN - PHẦN NÂNG CAO**]{style="color: #FF0000; font-weight: bold; font-size: 13pt;"}
+
+[**Bài 11: Tính tổng dãy lũy thừa cơ số tự nhiên**]{style="color: #0000CC; font-weight: bold;"}
+
+Ta có: $S = 1 + 2 + 2^2 + 2^3 + \cdots + 2^{100}$  
+Nhân cả hai vế với $2$: $2S = 2 + 2^2 + 2^3 + \cdots + 2^{101}$  
+Lấy vế trừ vế: $2S - S = (2 + 2^2 + \cdots + 2^{101}) - (1 + 2 + \cdots + 2^{100}) \implies S = 2^{101} - 1$
+
+[**Bài 12: Tính tổng dãy lũy thừa phân số & Bất đẳng thức**]{style="color: #0000CC; font-weight: bold;"}
+
+Ta có: $A = \frac{1}{3} + \frac{1}{3^2} + \frac{1}{3^3} + \cdots + \frac{1}{3^{100}}$  
+Nhân cả hai vế với $3$: $3A = 1 + \frac{1}{3} + \frac{1}{3^2} + \cdots + \frac{1}{3^{99}}$  
+Lấy vế trừ vế: $3A - A = 1 - \frac{1}{3^{100}} \implies 2A = 1 - \frac{1}{3^{100}} < 1 \implies A = \frac{1 - \frac{1}{3^{100}}}{2} < \frac{1}{2}$ (đpcm).
+
+[**Bài 13: Chứng minh chia hết**]{style="color: #0000CC; font-weight: bold;"}
+
+a) $A = 5^{2026} + 5^{2025} + 5^{2024} = 5^{2024}(5^2 + 5 + 1) = 5^{2024}(25 + 5 + 1) = 5^{2024} \cdot 31 \;\vdots\; 31$ (đpcm).
+
+b) $B = 7^6 + 7^5 - 7^4 = 7^4(7^2 + 7 - 1) = 7^4(49 + 7 - 1) = 7^4 \cdot 55 \;\vdots\; 55$ (đpcm).
+
+[**Bài 14: Tìm GTLN / GTNN với lũy thừa bậc chẵn**]{style="color: #0000CC; font-weight: bold;"}
+
+a) Vì $(2x - 1)^2 \ge 0$ với mọi $x \implies M = (2x - 1)^2 + 5 \ge 5$. Dấu bằng xảy ra khi $2x - 1 = 0 \iff x = \frac{1}{2}$.  
+Vậy giá trị nhỏ nhất của $M$ là $5$ khi $x = \frac{1}{2}$.
+
+b) Vì $(x + 3)^4 \ge 0$ với mọi $x \implies N = 10 - (x + 3)^4 \le 10$. Dấu bằng xảy ra khi $x + 3 = 0 \iff x = -3$.  
+Vậy giá trị lớn nhất của $N$ là $10$ khi $x = -3$.
+
+[**Bài 15: Phương trình lũy thừa nhiều ẩn**]{style="color: #0000CC; font-weight: bold;"}
+
+a) $2^x + 2^{x+3} = 144 \iff 2^x(1 + 2^3) = 144 \iff 2^x \cdot 9 = 144 \iff 2^x = 16 = 2^4 \implies x = 4$.
+
+b) Vì $(x - 1)^2 \ge 0$ và $(y + 2)^4 \ge 0$ với mọi $x, y$, nên để tổng bằng $0$ thì:  
+$\begin{cases} (x - 1)^2 = 0 \\ (y + 2)^4 = 0 \end{cases} \iff \begin{cases} x - 1 = 0 \\ y + 2 = 0 \end{cases} \iff \begin{cases} x = 1 \\ y = -2 \end{cases}$
+
+{{< pagebreak >}}
+
+[**III. BÀI TẬP VỀ NHÀ (LỜI GIẢI CHI TIẾT)**]{style="color: #FF0000; font-weight: bold; font-size: 13pt;"}
+
+[**Bài 1: Tính giá trị biểu thức**]{style="color: #0000CC; font-weight: bold;"}  
+a) $(-0.2)^3 = \left(-\frac{1}{5}\right)^3 = -\frac{1}{125} = -0.008$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $\left(-\frac{3}{2}\right)^4 = \frac{(-3)^4}{2^4} = \frac{81}{16}$  
+c) $\left(2\frac{1}{3}\right)^2 = \left(\frac{7}{3}\right)^2 = \frac{49}{9}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) $(-1)^{2026} + (-1)^{2027} = 1 + (-1) = 0$
+
+[**Bài 2: Tính hợp lý**]{style="color: #0000CC; font-weight: bold;"}  
+a) $\frac{8^5 \cdot 3^5}{24^4} = \frac{(8 \cdot 3)^5}{24^4} = \frac{24^5}{24^4} = 24$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $\left(-\frac{2}{7}\right)^3 \cdot \left(\frac{7}{2}\right)^3 = \left(-\frac{2}{7} \cdot \frac{7}{2}\right)^3 = (-1)^3 = -1$  
+c) $\frac{12^3 \cdot 18^2}{36^3} = \frac{(2^2 \cdot 3)^3 \cdot (2 \cdot 3^2)^2}{(2^2 \cdot 3^2)^3} = \frac{2^6 \cdot 3^3 \cdot 2^2 \cdot 3^4}{2^6 \cdot 3^6} = \frac{2^8 \cdot 3^7}{2^6 \cdot 3^6} = 2^2 \cdot 3 = 12$  
+d) $\frac{2^{15} \cdot 9^4}{6^6 \cdot 8^3} = \frac{2^{15} \cdot (3^2)^4}{(2 \cdot 3)^6 \cdot (2^3)^3} = \frac{2^{15} \cdot 3^8}{2^6 \cdot 3^6 \cdot 2^9} = \frac{2^{15} \cdot 3^8}{2^{15} \cdot 3^6} = 3^2 = 9$
+
+[**Bài 3: Tìm $x$**]{style="color: #0000CC; font-weight: bold;"}  
+a) $(x - 2)^3 = -27 \iff (x - 2)^3 = (-3)^3 \implies x - 2 = -3 \implies x = -1$  
+b) $(2x + 1)^2 = 25 \iff (2x + 1)^2 = (\pm 5)^2 \implies \left[\begin{array}{l} 2x + 1 = 5 \implies x = 2 \\ 2x + 1 = -5 \implies x = -3 \end{array}\right.$  
+c) $\left(\frac{1}{3}\right)^x = \frac{1}{243} \iff \left(\frac{1}{3}\right)^x = \left(\frac{1}{3}\right)^5 \implies x = 5$  
+d) $3^{x+1} + 3^x = 108 \iff 3^x(3 + 1) = 108 \iff 3^x \cdot 4 = 108 \iff 3^x = 27 = 3^3 \implies x = 3$
+
+[**Bài 4: Tìm $x$**]{style="color: #0000CC; font-weight: bold;"}  
+a) $(x + 1)^3 = (x + 1)^5 \iff (x + 1)^3 [1 - (x + 1)^2] = 0 \implies \left[\begin{array}{l} x + 1 = 0 \implies x = -1 \\ x + 1 = 1 \implies x = 0 \\ x + 1 = -1 \implies x = -2 \end{array}\right.$  
+b) $2^{x+2} - 2^x = 96 \iff 2^x(2^2 - 1) = 96 \iff 2^x \cdot 3 = 96 \iff 2^x = 32 = 2^5 \implies x = 5$
+
+[**Bài 5: So sánh lũy thừa**]{style="color: #0000CC; font-weight: bold;"}  
+a) $3^{200} = (3^2)^{100} = 9^{100}$; $2^{300} = (2^3)^{100} = 8^{100}$. Vì $9 > 8 \implies 9^{100} > 8^{100} \implies 3^{200} > 2^{300}$  
+b) $10^{30} = (10^3)^{10} = 1000^{10}$; $2^{100} = (2^{10})^{10} = 1024^{10}$. Vì $1000 < 1024 \implies 10^{30} < 2^{100}$
+
+{{< pagebreak >}}
+
+[**Bài 6: Rút gọn biểu thức**]{style="color: #0000CC; font-weight: bold;"}  
+$$P = \frac{4^5 \cdot 9^4 - 2 \cdot 6^9}{2^{10} \cdot 3^8 + 6^8 \cdot 20} = \frac{(2^2)^5 \cdot (3^2)^4 - 2 \cdot (2 \cdot 3)^9}{2^{10} \cdot 3^8 + (2 \cdot 3)^8 \cdot (2^2 \cdot 5)} = \frac{2^{10} \cdot 3^8 - 2^{10} \cdot 3^9}{2^{10} \cdot 3^8 + 2^{10} \cdot 3^8 \cdot 5} = \frac{2^{10} \cdot 3^8(1 - 3)}{2^{10} \cdot 3^8(1 + 5)} = \frac{-2}{6} = -\frac{1}{3}$$
+
+[**Bài 7 (Toán thực tế):**]{style="color: #0000CC; font-weight: bold;"} Thời gian ánh sáng truyền từ Mặt Trời đến Trái Đất là:  
+$$t = \frac{1.5 \cdot 10^8}{3 \cdot 10^5} = 0.5 \cdot 10^3 = 500\text{ giây} = 8\text{ phút } 20\text{ giây}$$
+
+[**Bài 8:**]{style="color: #0000CC; font-weight: bold;"} Ta có $M = 1 + 3 + 3^2 + \cdots + 3^{2024} \implies 3M = 3 + 3^2 + \cdots + 3^{2025}$  
+Lấy $3M - M = (3 + 3^2 + \cdots + 3^{2025}) - (1 + 3 + \cdots + 3^{2024}) \implies 2M = 3^{2025} - 1 \implies M = \frac{3^{2025} - 1}{2}$
+
+[**Bài 9:**]{style="color: #0000CC; font-weight: bold;"} Ta có $B = 8^7 - 2^{18} = (2^3)^7 - 2^{18} = 2^{21} - 2^{18} = 2^{18}(2^3 - 1) = 2^{18} \cdot 7 = 2^{17} \cdot 2 \cdot 7 = 2^{17} \cdot 14 \;\vdots\; 14$ (đpcm).
+
+[**Bài 10:**]{style="color: #0000CC; font-weight: bold;"} Vì $(x - 3)^2 \ge 0$ và $\left| y - 1 \right| \ge 0$ với mọi $x, y \implies Q = (x - 3)^2 + \left| y - 1 \right| + 2026 \ge 2026$.  
+Dấu bằng xảy ra khi $\begin{cases} (x - 3)^2 = 0 \\ \left| y - 1 \right| = 0 \end{cases} \iff \begin{cases} x = 3 \\ y = 1 \end{cases}$.  
+Vậy giá trị nhỏ nhất của $Q$ là $2026$ khi $x = 3, y = 1$.

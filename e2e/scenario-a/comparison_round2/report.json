@@ -1,0 +1,155 @@
+{
+  "template_dir": "/home/minhdn3/Documents/quarto-2-word/e2e/scenario-a/comparison_round2/template_pages",
+  "candidate_dir": "/home/minhdn3/Documents/quarto-2-word/e2e/scenario-a/comparison_round2/rendered_pages",
+  "template_pages": 1,
+  "candidate_pages": 4,
+  "page_count_match": false,
+  "threshold": 98.0,
+  "overall_score": 22.12,
+  "worst_page": 2,
+  "worst_score": 0.0,
+  "passed": false,
+  "pages": [
+    {
+      "page": 1,
+      "score": 88.49,
+      "diff_pixel_pct": 3.36,
+      "status": "FAIL",
+      "size_adjusted": false,
+      "template_size": [
+        1241,
+        1754
+      ],
+      "candidate_size": [
+        1241,
+        1754
+      ],
+      "diff_boxes_count": 8,
+      "diff_boxes": [
+        {
+          "id": 1,
+          "x1": 111,
+          "y1": 37,
+          "x2": 1130,
+          "y2": 104,
+          "width": 1019,
+          "height": 67,
+          "area": 68273,
+          "location": "Đầu trang (Header / Tiêu đề) (ở giữa)"
+        },
+        {
+          "id": 2,
+          "x1": 128,
+          "y1": 109,
+          "x2": 326,
+          "y2": 251,
+          "width": 198,
+          "height": 142,
+          "area": 28116,
+          "location": "Đầu trang (Header / Tiêu đề) (bên trái)"
+        },
+        {
+          "id": 3,
+          "x1": 452,
+          "y1": 243,
+          "x2": 788,
+          "y2": 299,
+          "width": 336,
+          "height": 56,
+          "area": 18816,
+          "location": "Nửa trên trang (Thân bài) (ở giữa)"
+        },
+        {
+          "id": 4,
+          "x1": 138,
+          "y1": 306,
+          "x2": 415,
+          "y2": 363,
+          "width": 277,
+          "height": 57,
+          "area": 15789,
+          "location": "Nửa trên trang (Thân bài) (bên trái)"
+        },
+        {
+          "id": 5,
+          "x1": 110,
+          "y1": 369,
+          "x2": 1131,
+          "y2": 1080,
+          "width": 1021,
+          "height": 711,
+          "area": 725931,
+          "location": "Giữa trang (Thân bài / Bảng) (ở giữa)"
+        },
+        {
+          "id": 6,
+          "x1": 235,
+          "y1": 430,
+          "x2": 636,
+          "y2": 498,
+          "width": 401,
+          "height": 68,
+          "area": 27268,
+          "location": "Nửa trên trang (Thân bài) (ở giữa)"
+        },
+        {
+          "id": 7,
+          "x1": 110,
+          "y1": 1078,
+          "x2": 388,
+          "y2": 1125,
+          "width": 278,
+          "height": 47,
+          "area": 13066,
+          "location": "Giữa trang (Thân bài / Bảng) (bên trái)"
+        },
+        {
+          "id": 8,
+          "x1": 111,
+          "y1": 1661,
+          "x2": 1129,
+          "y2": 1713,
+          "width": 1018,
+          "height": 52,
+          "area": 52936,
+          "location": "Chân trang (Footer / Số trang) (ở giữa)"
+        }
+      ],
+      "diff_image": "diff-001.png",
+      "side_image": "side-001.png"
+    },
+    {
+      "page": 2,
+      "score": 0.0,
+      "diff_pixel_pct": 100.0,
+      "status": "EXTRA_PAGE",
+      "note": "Trang thừa ở thành phẩm (Mẫu không có trang này)",
+      "diff_boxes_count": 0,
+      "diff_boxes": [],
+      "diff_image": null,
+      "side_image": null
+    },
+    {
+      "page": 3,
+      "score": 0.0,
+      "diff_pixel_pct": 100.0,
+      "status": "EXTRA_PAGE",
+      "note": "Trang thừa ở thành phẩm (Mẫu không có trang này)",
+      "diff_boxes_count": 0,
+      "diff_boxes": [],
+      "diff_image": null,
+      "side_image": null
+    },
+    {
+      "page": 4,
+      "score": 0.0,
+      "diff_pixel_pct": 100.0,
+      "status": "EXTRA_PAGE",
+      "note": "Trang thừa ở thành phẩm (Mẫu không có trang này)",
+      "diff_boxes_count": 0,
+      "diff_boxes": [],
+      "diff_image": null,
+      "side_image": null
+    }
+  ]
+}

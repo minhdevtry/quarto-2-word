@@ -1,0 +1,110 @@
+---
+format:
+  docx:
+    reference-doc: homework_template.docx
+    number-sections: false
+---
+
+::: {custom-style="Normal"}
+![](media/image1.jpeg){width="1.20in" fig-align="right"}
+:::
+
+::: {custom-style="Title"}
+**CỘNG, TRỪ SỐ HỮU TỈ**
+:::
+
+![](media/image3.png){width="1.85in"}
+
+[**1. Quy tắc cộng, trừ hai số hữu tỉ**]{style="color: #FF0000; font-weight: bold; font-size: 11.5pt;"}
+
+::: {.callout-note icon=false}
+![](media/image8.png){width="0.35in"} &nbsp; Với $x = \frac{a}{m}, y = \frac{b}{m}$ ($a, b, m \in \mathbb{Z}, m > 0$):\
+\
+[**➤**]{style="color: #FF0000;"} $x + y = \frac{a}{m} + \frac{b}{m} = \frac{a + b}{m}$\
+\
+[**➤**]{style="color: #FF0000;"} $x - y = \frac{a}{m} - \frac{b}{m} = \frac{a - b}{m}$
+:::
+
+[**2. Quy tắc chuyển vế**]{style="color: #FF0000; font-weight: bold; font-size: 11.5pt;"}
+
+::: {.callout-note icon=false}
+![](media/image14.png){width="0.35in"} &nbsp; Khi chuyển một số hạng từ vế này sang vế kia của một đẳng thức, ta phải đổi dấu số hạng đó:\
+\
+[**➤**]{style="color: #FF0000;"} Với mọi $x, y, z \in \mathbb{Q}$: $x + y = z \implies x = z - y$.
+:::
+
+![](media/image22.png){width="1.85in"} ![](media/image23.png){width="0.38in"}
+
+[**I. Bài tập trắc nghiệm**]{style="color: #FF0000; font-weight: bold; font-size: 12.5pt;"}
+
+{{< pagebreak >}}
+
+::: {.callout-tip}
+## Câu 1
+Kết quả của phép tính $-\frac{3}{7} + \frac{5}{7}$ là:
+
+[**Ⓐ**]{style="color: #FF0000;"} $\frac{2}{7}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $-\frac{2}{7}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $\frac{8}{7}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $-\frac{8}{7}$
+:::
+
+::: {.callout-tip}
+## Câu 2
+Tìm $x$ biết $x - \frac{1}{3} = \frac{1}{2}$:
+
+[**Ⓐ**]{style="color: #0070C0;"} $\frac{1}{6}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #FF0000;"} $\frac{5}{6}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $-\frac{5}{6}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $-\frac{1}{6}$
+:::
+
+::: {.callout-tip}
+## Câu 3
+Giá trị của biểu thức $A = \frac{2}{5} - \left(-\frac{1}{3}\right)$ là:
+
+[**Ⓐ**]{style="color: #0070C0;"} $\frac{1}{15}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $-\frac{11}{15}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #FF0000;"} $\frac{11}{15}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $\frac{3}{8}$
+:::
+
+::: {.callout-tip}
+## Câu 4
+Số đối của số hữu tỉ $-\frac{4}{9}$ là:
+
+[**Ⓐ**]{style="color: #FF0000;"} $\frac{4}{9}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓑ**]{style="color: #0070C0;"} $-\frac{4}{9}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓒ**]{style="color: #0070C0;"} $\frac{9}{4}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [**Ⓓ**]{style="color: #0070C0;"} $-\frac{9}{4}$
+:::
+
+[**II. Bài tập tự luận**]{style="color: #FF0000; font-weight: bold; font-size: 12.5pt;"}
+
+::: {.callout-tip}
+## Bài 1
+**Thực hiện các phép tính sau:**\
+a) $A = \frac{3}{7} + \left(-\frac{5}{2}\right) + \left(-\frac{3}{5}\right)$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $B = \frac{4}{5} - \left(\frac{1}{6} - \frac{3}{10}\right)$
+:::
+
+::: {.callout-tip}
+## Bài 2
+**Tìm $x$ biết:**\
+a) $x + \frac{3}{4} = \frac{1}{3}$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) $\frac{2}{3} - x = -\frac{1}{4}$
+:::
+
+![](media/image125.png){width="0.55in"} **PHIẾU HỌC TẬP SỐ 1 TỔNG ÔN**
+
+{{< pagebreak >}}
+
+::: {custom-style="Title"}
+**HƯỚNG DẪN ĐÁP SỐ**
+:::
+
+[**I. TRẮC NGHIỆM**]{style="color: #FF0000; font-weight: bold; font-size: 13pt;"}
+
+| 1 | 2 | 3 | 4 |
+|:---:|:---:|:---:|:---:|
+| A | B | C | A |
+
+[**II. TỰ LUẬN**]{style="color: #FF0000; font-weight: bold; font-size: 13pt;"}
+
+**Bài 1: Thực hiện phép tính**
+
+a) $A = \frac{3}{7} - \frac{5}{2} - \frac{3}{5} = \frac{30 - 175 - 42}{70} = -\frac{187}{70}$
+
+b) $B = \frac{4}{5} - \left(\frac{5 - 9}{30}\right) = \frac{4}{5} - \left(-\frac{4}{30}\right) = \frac{4}{5} + \frac{2}{15} = \frac{14}{15}$
+
+**Bài 2: Tìm $x$**
+
+a) $x = \frac{1}{3} - \frac{3}{4} = \frac{4 - 9}{12} = -\frac{5}{12}$
+
+b) $x = \frac{2}{3} - \left(-\frac{1}{4}\right) = \frac{2}{3} + \frac{1}{4} = \frac{11}{12}$
